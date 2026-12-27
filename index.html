@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার ক্লাউড | Amar Cloud Storage</title>
+    <meta name="description" content="আমার ক্লাউড (Amar Cloud) — টেলিগ্রাম স্টোরেজ ও রিয়েলটাইম সিঙ্কসহ ফাস্ট লিকুইড গ্লাস ক্লাউড স্টোরেজ ওয়েবসাইট।">
+    <meta name="keywords" content="আমার ক্লাউড, Amar Cloud, Telegram Cloud Storage, Liquid Glass Storage, Free Cloud Storage">
+    <meta property="og:title" content="আমার ক্লাউড | Amar Cloud Storage">
+    <meta property="og:description" content="ছবি, ভিডিও ও বড় ফাইল আপলোড, প্রিভিউ এবং সব ডিভাইস থেকে সিঙ্ক ও ডাউনলোড করুন।">
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'squircle': '24px',
+                        'dock': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==================== BASE & SCROLLBAR (FAST LIQUID GLASS LIGHT) ==================== */
+        :root {
+            --spring: cubic-bezier(0.22, 1.45, 0.36, 1);
+            --smooth: cubic-bezier(0.2, 0.9, 0.25, 1);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.25); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.45); }
+
+        /* ==================== VIBRANT LIGHT AURORA MESH BACKGROUND ==================== */
+        .aurora-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            overflow: hidden;
+            pointer-events: none;
+            background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 38%, #e0f2fe 72%, #ffffff 100%);
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(60px);
+            opacity: 0.85;
+            mix-blend-mode: normal;
+            will-change: transform;
+        }
+
+        .blob-1 {
+            width: 50vw; height: 50vw; max-width: 640px; max-height: 640px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.92), rgba(56, 189, 248, 0.40));
+            top: -14%; left: -8%;
+            animation: floatAurora1 8s ease-in-out infinite alternate;
+        }
+        .blob-2 {
+            width: 48vw; height: 48vw; max-width: 620px; max-height: 620px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(186, 230, 253, 0.55));
+            bottom: -14%; right: -8%;
+            animation: floatAurora2 9s ease-in-out infinite alternate;
+        }
+        .blob-3 {
+            width: 38vw; height: 38vw; max-width: 500px; max-height: 500px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.82), rgba(224, 242, 254, 0.40));
+            top: 32%; left: 48%;
+            animation: floatAurora3 7s ease-in-out infinite alternate;
+        }
+        .blob-4 {
+            width: 34vw; height: 34vw; max-width: 430px; max-height: 430px;
+            background: radial-gradient(circle, rgba(125, 211, 252, 0.88), rgba(255, 255, 255, 0.45));
+            bottom: 16%; left: 8%;
+            animation: floatAurora1 10s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatAurora1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(9vw, 6vh) scale(1.16); }
+        }
+        @keyframes floatAurora2 {
+            0% { transform: translate(0, 0) scale(1.04); }
+            100% { transform: translate(-8vw, -7vh) scale(0.94); }
+        }
+        @keyframes floatAurora3 {
+            0% { transform: translate(-50%, -20%) scale(0.9); }
+            100% { transform: translate(-22%, 12%) scale(1.18); }
+        }
+
+        /* ==================== ULTRA-CLEAR 85–90% TRANSPARENT LIQUID GLASS ==================== */
+        .liquid-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.10) 100%);
+            backdrop-filter: blur(4px) saturate(170%);
+            -webkit-backdrop-filter: blur(4px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            border-top-color: rgba(255, 255, 255, 0.92);
+            border-left-color: rgba(255, 255, 255, 0.78);
+            border-bottom-color: rgba(255, 255, 255, 0.26);
+            box-shadow:
+                0 12px 32px -10px rgba(30, 41, 59, 0.16),
+                inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.85),
+                inset 0 -1px 2px 0 rgba(255, 255, 255, 0.22),
+                inset 0 0 16px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .liquid-glass-strong {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.12) 100%);
+            backdrop-filter: blur(5px) saturate(180%);
+            -webkit-backdrop-filter: blur(5px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.62);
+            border-top-color: rgba(255, 255, 255, 0.96);
+            border-left-color: rgba(255, 255, 255, 0.84);
+            border-bottom-color: rgba(255, 255, 255, 0.30);
+            box-shadow:
+                0 20px 46px -12px rgba(30, 41, 59, 0.20),
+                inset 0 2px 1.5px 0 rgba(255, 255, 255, 0.92),
+                inset 0 -1.5px 3px 0 rgba(255, 255, 255, 0.24),
+                inset 0 0 20px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Ultra-clear 85–90% transparent caption strip for photo/file cards */
+        .liquid-glass-caption {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.14) 100%);
+            backdrop-filter: blur(4px) saturate(170%);
+            -webkit-backdrop-filter: blur(4px) saturate(170%);
+            border-top: 1px solid rgba(255, 255, 255, 0.56);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        }
+
+        /* Ultra-clear 85–90% transparent chip (pills, favorites badge) */
+        .liquid-glass-chip {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(4px) saturate(165%);
+            -webkit-backdrop-filter: blur(4px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.58);
+            border-top-color: rgba(255, 255, 255, 0.90);
+            box-shadow:
+                0 6px 16px -6px rgba(30, 41, 59, 0.12),
+                inset 0 1px 0.5px rgba(255, 255, 255, 0.85);
+        }
+
+        /* ==================== LANGUAGE SWITCHER PILL ==================== */
+        .lang-switch-btn.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(14, 165, 233, 0.88));
+            color: #ffffff;
+            box-shadow: 0 4px 12px -3px rgba(79, 70, 229, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        /* ==================== ULTRA-FAST CLICK RIPPLE & SPRING FEEDBACK ==================== */
+        .spring-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.14s var(--spring), background-color 0.12s ease, box-shadow 0.14s ease, border-color 0.12s ease;
+        }
+        .spring-btn:hover {
+            transform: translateY(-1px);
+        }
+        .spring-btn:active {
+            transform: scale(0.94);
+        }
+
+        .liquid-ripple {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(99, 102, 241, 0.28) 45%, transparent 70%);
+            z-index: 9999;
+            animation: rippleBurst 0.28s var(--smooth) forwards;
+        }
+        @keyframes rippleBurst {
+            0% { width: 0; height: 0; opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
+            100% { width: 120px; height: 120px; opacity: 0; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* ==================== FAST SHIMMER & 3D CARD HOVER ==================== */
+        .media-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.16s var(--spring), box-shadow 0.16s ease, border-color 0.14s ease;
+        }
+        .media-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+            transform: skewX(-18deg);
+            pointer-events: none;
+            transition: left 0.28s var(--smooth);
+            z-index: 2;
+        }
+        .media-card:hover {
+            transform: translateY(-3px) scale(1.015);
+            border-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 18px 36px -12px rgba(51, 65, 85, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        }
+        .media-card:hover::after {
+            left: 145%;
+        }
+
+        /* ==================== ULTRA-FAST STAGGERED ENTRANCE ANIMATIONS ==================== */
+        @keyframes cardEnter {
+            0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .stagger-item {
+            opacity: 0;
+            animation: cardEnter 0.18s var(--spring) forwards;
+        }
+
+        @keyframes modalZoomIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalZoomIn 0.16s var(--spring) forwards;
+        }
+
+        @keyframes toastDrop {
+            0% { opacity: 0; transform: translate(-50%, -16px) scale(0.92); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        .animate-toast {
+            animation: toastDrop 0.18s var(--spring) forwards;
+        }
+
+        /* ==================== FAST DOCK SLIDER ==================== */
+        .dock-pill-indicator {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.88), rgba(168, 85, 247, 0.88), rgba(14, 165, 233, 0.85));
+            box-shadow:
+                0 6px 18px -4px rgba(99, 102, 241, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            transition: transform 0.18s var(--spring), width 0.18s var(--spring);
+        }
+
+        /* Upload Complete Checkmark Pop */
+        @keyframes checkPop {
+            0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+            60% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+        .animate-check {
+            animation: checkPop 0.18s var(--spring) forwards;
+        }
+
+        /* Fast notice pulse dot */
+        @keyframes fastPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.3); }
+        }
+        .notice-dot {
+            animation: fastPulse 1.1s ease-in-out infinite;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Colorful social buttons with subtle glass gloss */
+        .social-btn {
+            box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        .social-btn:hover {
+            filter: brightness(1.06);
+            box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen font-sans selection:bg-indigo-500/25">
+
+    <!-- ==================== ANIMATED LIGHT AURORA MESH BACKGROUND ==================== -->
+    <div class="aurora-bg">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+        <div class="aurora-blob blob-4"></div>
+    </div>
+
+    <!-- ==================== FULLSCREEN DRAG & DROP OVERLAY ==================== -->
+    <div id="global-drop-overlay" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-6 bg-white/30 backdrop-blur-xl transition-opacity duration-100">
+        <div class="liquid-glass-strong rounded-[32px] p-10 sm:p-14 text-center max-w-md w-full border-2 border-dashed border-cyan-500/80 animate-modal">
+            <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-cyan-400 to-indigo-500 text-white text-4xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-cyan-500/30 animate-bounce">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <h2 class="text-2xl font-bold mb-2 text-slate-900" data-i18n="dropTitle">ফাইল এখানে ছেড়ে দিন!</h2>
+            <p class="text-sm text-slate-700" data-i18n="dropDesc">যে কোনো সাইজের ছবি, ভিডিও বা ডকুমেন্ট সাথে সাথে আপনার IndexedDB ক্লাউডে সংরক্ষিত হবে।</p>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING TOP TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[110] liquid-glass-strong px-5 py-3 rounded-full flex items-center gap-3 text-sm font-semibold animate-toast max-w-[90vw] text-slate-900">
+        <span id="toast-icon-wrap" class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0">
+            <i id="toast-icon" class="fa-solid fa-check text-xs"></i>
+        </span>
+        <span id="toast-message" class="truncate">সফল হয়েছে!</span>
+    </div>
+
+    <!-- ==================== AUTH SCREEN (LOGIN / SIGN UP) ==================== -->
+    <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 py-8">
+        <div class="w-full max-w-md liquid-glass-strong rounded-[32px] p-6 sm:p-8 animate-modal relative">
+            <!-- Top Language Switcher (Auth Screen) -->
+            <div class="flex justify-end mb-2">
+                <div class="liquid-glass p-1 rounded-full inline-flex items-center gap-0.5 text-[11px] font-bold">
+                    <button type="button" onclick="setLanguage('bn')" data-lang-btn="bn" class="lang-switch-btn spring-btn px-2.5 py-1 rounded-full text-slate-700">বাংলা</button>
+                    <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-switch-btn spring-btn px-2.5 py-1 rounded-full text-slate-700">EN</button>
+                </div>
+            </div>
+
+            <!-- Brand Header -->
+            <div class="flex flex-col items-center text-center mb-4">
+                <div class="w-[68px] h-[68px] rounded-[22px] bg-gradient-to-tr from-cyan-400 via-indigo-500 to-purple-500 flex items-center justify-center text-white text-3xl shadow-xl shadow-indigo-500/30 mb-3.5 spring-btn">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+                <h1 class="text-3xl font-bold tracking-tight bg-gradient-to-r from-cyan-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent" data-i18n="brandName">
+                    আমার ক্লাউড
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-700 mt-1 font-medium" data-i18n="brandSubtitle">
+                    iOS 27 Liquid Glass • আনলিমিটেড লোকাল ক্লাউড স্টোরেজ
+                </p>
+            </div>
+
+            <!-- Social Media Bar (Under "আমার ক্লাউড") -->
+            <div class="liquid-glass rounded-[22px] p-3 mb-5 space-y-2">
+                <div class="flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-share-nodes text-indigo-600 text-[11px]"></i>
+                    <span class="text-[11px] font-bold text-slate-900" data-i18n="socialTitle">সোশ্যাল মিডিয়া</span>
+                </div>
+
+                <!-- Colorful Social Redirect Buttons (Full Names, All 5 in One Line) -->
+                <div class="flex flex-nowrap items-center justify-between gap-1 pt-0.5 w-full">
+                    <a href="https://www.tiktok.com/@ar_abdullah1998?_r=1&_t=ZS-9CVt5rodwGn" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 whitespace-nowrap px-1 py-1.5 rounded-full bg-gradient-to-r from-slate-900 via-pink-600 to-cyan-500 text-white text-[7.5px] sm:text-[9px] font-bold flex items-center justify-center gap-0.5">
+                        <i class="fa-brands fa-tiktok text-[8px] sm:text-[9px] shrink-0"></i>
+                        <span>TikTok 1</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@.mithu2?_r=1&_t=ZS-9CVswNqHNcP" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 whitespace-nowrap px-1 py-1.5 rounded-full bg-gradient-to-r from-slate-900 via-rose-500 to-sky-400 text-white text-[7.5px] sm:text-[9px] font-bold flex items-center justify-center gap-0.5">
+                        <i class="fa-brands fa-tiktok text-[8px] sm:text-[9px] shrink-0"></i>
+                        <span>TikTok 2</span>
+                    </a>
+                    <a href="https://youtube.com/@mymithu1" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 whitespace-nowrap px-1 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-rose-500 text-white text-[7.5px] sm:text-[9px] font-bold flex items-center justify-center gap-0.5">
+                        <i class="fa-brands fa-youtube text-[8px] sm:text-[9px] shrink-0"></i>
+                        <span>YouTube</span>
+                    </a>
+                    <a href="https://t.me/ar_abdullah1998" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 whitespace-nowrap px-1 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 text-white text-[7.5px] sm:text-[9px] font-bold flex items-center justify-center gap-0.5">
+                        <i class="fa-brands fa-telegram text-[8px] sm:text-[9px] shrink-0"></i>
+                        <span>Telegram 1</span>
+                    </a>
+                    <a href="https://t.me/Mithu1Telegram" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 whitespace-nowrap px-1 py-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white text-[7.5px] sm:text-[9px] font-bold flex items-center justify-center gap-0.5">
+                        <i class="fa-brands fa-telegram text-[8px] sm:text-[9px] shrink-0"></i>
+                        <span>Telegram 2</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Telegram Direct Login Form -->
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5 ml-1" data-i18n="tgWorkerLabel">Bot Token (BotFather থেকে)</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-key absolute left-4 top-1/2 -translate-y-1/2 text-sky-600"></i>
+                        <input type="text" id="auth-bot-token" required placeholder="123456789:AAH..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl liquid-glass focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs sm:text-sm font-mono text-slate-900 placeholder:text-slate-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5 ml-1" data-i18n="tgApiKeyLabel">Channel Chat ID</label>
+                    <div class="relative">
+                        <i class="fa-brands fa-telegram absolute left-4 top-1/2 -translate-y-1/2 text-sky-600 text-base"></i>
+                        <input type="text" id="auth-chat-id" required placeholder="-1001234567890" class="w-full pl-11 pr-4 py-2.5 rounded-2xl liquid-glass focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs sm:text-sm font-mono text-slate-900 placeholder:text-slate-500">
+                    </div>
+                </div>
+
+
+
+                <p id="auth-error" class="hidden text-xs font-medium text-rose-700 bg-rose-500/15 border border-rose-500/35 p-3 rounded-2xl backdrop-blur-md"></p>
+
+                <button type="submit" id="auth-submit-btn" class="spring-btn w-full py-3 rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2">
+                    <span id="auth-submit-text" data-i18n="btnLogin">প্রবেশ করুন</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="flex items-center gap-3 my-4">
+                <div class="flex-1 h-px bg-slate-500/20"></div>
+                <span class="text-xs text-slate-600 font-medium" data-i18n="orDivider">অথবা</span>
+                <div class="flex-1 h-px bg-slate-500/20"></div>
+            </div>
+
+            <button type="button" onclick="handleGuestLogin()" class="spring-btn w-full py-2.5 rounded-full liquid-glass hover:bg-white/35 text-sm font-semibold text-slate-800 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-bolt text-amber-500"></i>
+                <span data-i18n="btnGuest">অতিথি হিসেবে প্রবেশ করুন</span>
+            </button>
+
+            <div class="mt-4 flex items-center justify-center text-xs text-slate-700 font-medium">
+                <span class="liquid-glass-chip px-3 py-1 rounded-full flex items-center gap-1.5">
+                    <i class="fa-solid fa-database text-cyan-600"></i>
+                    <span data-i18n="footerBadge">IndexedDB সুরক্ষিত • Liquid Glass Light</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP DASHBOARD ==================== -->
+    <div id="app-screen" class="hidden min-h-screen pb-32">
+        <!-- Sticky Liquid Glass Header -->
+        <header class="sticky top-0 z-30 px-3 sm:px-6 pt-3">
+            <div class="max-w-7xl mx-auto liquid-glass-strong rounded-[28px] px-3 sm:px-5 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-3">
+                <!-- Left: Logo -->
+                <div class="flex items-center gap-2.5 shrink-0 cursor-pointer spring-btn rounded-2xl pr-1" onclick="switchSection('photos')">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-[14px] bg-gradient-to-tr from-cyan-400 via-indigo-500 to-purple-500 flex items-center justify-center text-white text-base sm:text-lg shadow-md shadow-indigo-500/30">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="font-bold text-base leading-tight text-slate-900" data-i18n="brandName">আমার ক্লাউড</h1>
+                        <p class="text-[10px] text-indigo-700 font-semibold leading-none mt-0.5">Liquid Glass OS</p>
+                    </div>
+                </div>
+
+                <!-- Center: Search Pill -->
+                <div class="flex-1 max-w-md mx-0.5 sm:mx-1">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 sm:left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-xs sm:text-sm"></i>
+                        <input type="text" id="search-input" oninput="renderContent()" data-i18n-placeholder="phSearch" placeholder="ফাইল বা ফোল্ডার খুঁজুন..." class="w-full pl-8 sm:pl-10 pr-3 py-2 sm:py-2.5 rounded-full liquid-glass focus:outline-none focus:ring-2 focus:ring-cyan-500 text-xs sm:text-sm text-slate-900 placeholder:text-slate-600">
+                    </div>
+                </div>
+
+                <!-- Right: Language Switcher, Storage Pill & Profile (Theme switcher removed) -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Language Toggle (BN / EN) -->
+                    <div class="liquid-glass p-1 rounded-full flex items-center gap-0.5 text-[10px] sm:text-[11px] font-bold" title="Language / ভাষা">
+                        <button type="button" onclick="setLanguage('bn')" data-lang-btn="bn" class="lang-switch-btn spring-btn px-2 sm:px-2.5 py-1 rounded-full text-slate-700">বাংলা</button>
+                        <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-switch-btn spring-btn px-2 sm:px-2.5 py-1 rounded-full text-slate-700">EN</button>
+                    </div>
+
+                    <!-- Telegram Cloud Settings Pill -->
+                    <button type="button" onclick="openTelegramModal()" id="tg-status-btn" class="spring-btn liquid-glass-chip px-2.5 sm:px-3 py-1.5 rounded-full text-xs text-slate-800 flex items-center gap-1.5" data-i18n-title="tgTitle" title="Telegram Cloud">
+                        <i class="fa-brands fa-telegram text-sky-600 text-sm"></i>
+                        <span class="hidden lg:inline font-bold" data-i18n="tgBtnLabel">টেলিগ্রাম</span>
+                        <span id="tg-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    </button>
+
+                    <!-- Storage Stats Pill -->
+                    <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass-chip text-xs text-slate-800">
+                        <i class="fa-solid fa-infinity text-emerald-600"></i>
+                        <span id="header-storage-text" class="font-bold">0 B</span>
+                    </div>
+
+                    <!-- Profile Menu -->
+                    <div class="relative">
+                        <button onclick="toggleProfileMenu()" class="spring-btn flex items-center gap-2 p-1 sm:pr-3 rounded-full liquid-glass-chip text-slate-900">
+                            <div id="user-avatar" class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-400 to-purple-500 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                                U
+                            </div>
+                            <span id="user-display-name" class="hidden sm:inline text-xs font-semibold max-w-[95px] truncate">ব্যবহারকারী</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] opacity-70 hidden sm:inline"></i>
+                        </button>
+
+                        <div id="profile-menu" class="hidden absolute right-0 mt-3 w-64 liquid-glass-strong rounded-[26px] p-4 animate-modal z-50 text-slate-900">
+                            <div class="pb-3 border-b border-white/50">
+                                <p id="menu-user-name" class="font-bold text-sm truncate">ব্যবহারকারী</p>
+                                <p id="menu-user-email" class="text-xs text-slate-700 truncate mt-0.5">email@mail.com</p>
+                            </div>
+                            <div class="py-3 border-b border-white/50 space-y-1.5">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-700 font-medium" data-i18n="statStorage">আনলিমিটেড স্টোরেজ</span>
+                                    <span id="menu-storage-text" class="font-bold text-indigo-700">0 B</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-white/40 overflow-hidden border border-white/50">
+                                    <div id="menu-storage-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-500 transition-all duration-200" style="width: 12%"></div>
+                                </div>
+                            </div>
+                            <button onclick="openTelegramModal(); document.getElementById('profile-menu').classList.add('hidden');" class="spring-btn w-full mt-3 py-2 rounded-full liquid-glass text-sky-700 text-xs font-bold flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-telegram text-sm"></i>
+                                <span data-i18n="tgTitle">Telegram Cloud সেটিংস</span>
+                            </button>
+                            <button onclick="handleLogout()" class="spring-btn w-full mt-2 py-2.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-700 text-xs font-bold flex items-center justify-center gap-2 backdrop-blur-md">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span data-i18n="btnLogout">লগআউট করুন</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+            <!-- Social Media Bar (Right below Search Bar) -->
+            <section class="liquid-glass rounded-[26px] px-4 py-3 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="w-8 h-8 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid fa-share-nodes text-xs"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-900" data-i18n="socialTitle">সোশ্যাল মিডিয়া</span>
+                </div>
+
+                <!-- Colorful Social Share/Redirect Buttons (Full Names, All 5 in One Line) -->
+                <div class="flex flex-nowrap items-center justify-between gap-1 sm:gap-1.5 w-full sm:w-auto">
+                    <a href="https://www.tiktok.com/@ar_abdullah1998?_r=1&_t=ZS-9CVt5rodwGn" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 sm:flex-none whitespace-nowrap px-1.5 sm:px-2.5 py-1.5 rounded-full bg-gradient-to-r from-slate-900 via-pink-600 to-cyan-500 text-white text-[7.5px] sm:text-[10.5px] font-bold flex items-center justify-center gap-0.5 sm:gap-1">
+                        <i class="fa-brands fa-tiktok text-[8px] sm:text-[11px] shrink-0"></i>
+                        <span>TikTok 1</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@.mithu2?_r=1&_t=ZS-9CVswNqHNcP" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 sm:flex-none whitespace-nowrap px-1.5 sm:px-2.5 py-1.5 rounded-full bg-gradient-to-r from-slate-900 via-rose-500 to-sky-400 text-white text-[7.5px] sm:text-[10.5px] font-bold flex items-center justify-center gap-0.5 sm:gap-1">
+                        <i class="fa-brands fa-tiktok text-[8px] sm:text-[11px] shrink-0"></i>
+                        <span>TikTok 2</span>
+                    </a>
+                    <a href="https://youtube.com/@mymithu1" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 sm:flex-none whitespace-nowrap px-1.5 sm:px-2.5 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-rose-500 text-white text-[7.5px] sm:text-[10.5px] font-bold flex items-center justify-center gap-0.5 sm:gap-1">
+                        <i class="fa-brands fa-youtube text-[8px] sm:text-[11px] shrink-0"></i>
+                        <span>YouTube</span>
+                    </a>
+                    <a href="https://t.me/ar_abdullah1998" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 sm:flex-none whitespace-nowrap px-1.5 sm:px-2.5 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 text-white text-[7.5px] sm:text-[10.5px] font-bold flex items-center justify-center gap-0.5 sm:gap-1">
+                        <i class="fa-brands fa-telegram text-[8px] sm:text-[11px] shrink-0"></i>
+                        <span>Telegram 1</span>
+                    </a>
+                    <a href="https://t.me/Mithu1Telegram" target="_blank" rel="noopener noreferrer" class="spring-btn social-btn flex-1 sm:flex-none whitespace-nowrap px-1.5 sm:px-2.5 py-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white text-[7.5px] sm:text-[10.5px] font-bold flex items-center justify-center gap-0.5 sm:gap-1">
+                        <i class="fa-brands fa-telegram text-[8px] sm:text-[11px] shrink-0"></i>
+                        <span>Telegram 2</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Stats Cards (Photos, Videos, Files, Favorites, Unlimited Storage) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
+                <div onclick="switchSection('photos')" class="media-card spring-btn liquid-glass rounded-squircle p-4 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-2xl liquid-glass-chip text-pink-600 flex items-center justify-center text-lg">
+                            <i class="fa-regular fa-images"></i>
+                        </div>
+                        <span id="stat-photos-count" class="text-2xl font-bold text-slate-900">0</span>
+                    </div>
+                    <p class="text-xs text-slate-700 font-semibold" data-i18n="statPhotos">ফটোস (Photos)</p>
+                </div>
+
+                <div onclick="switchSection('videos')" class="media-card spring-btn liquid-glass rounded-squircle p-4 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-2xl liquid-glass-chip text-purple-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <span id="stat-videos-count" class="text-2xl font-bold text-slate-900">0</span>
+                    </div>
+                    <p class="text-xs text-slate-700 font-semibold" data-i18n="statVideos">ভিডিওস (Videos)</p>
+                </div>
+
+                <div onclick="switchSection('documents')" class="media-card spring-btn liquid-glass rounded-squircle p-4 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-2xl liquid-glass-chip text-cyan-700 flex items-center justify-center text-lg">
+                            <i class="fa-regular fa-file-lines"></i>
+                        </div>
+                        <span id="stat-docs-count" class="text-2xl font-bold text-slate-900">0</span>
+                    </div>
+                    <p class="text-xs text-slate-700 font-semibold" data-i18n="statDocs">ফাইলস</p>
+                </div>
+
+                <div onclick="switchSection('favorites')" class="media-card spring-btn liquid-glass rounded-squircle p-4 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-2xl liquid-glass-chip text-rose-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <span id="stat-favorites-count" class="text-2xl font-bold text-rose-600">0</span>
+                    </div>
+                    <p class="text-xs text-slate-700 font-semibold" data-i18n="statFavorites">ফেভারিটস (Favorites)</p>
+                </div>
+
+                <div class="media-card liquid-glass-strong rounded-squircle p-4 col-span-2 sm:col-span-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-2xl liquid-glass-chip text-emerald-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-infinity"></i>
+                        </div>
+                        <span id="stat-storage-size" class="text-lg font-bold text-emerald-700">0 B</span>
+                    </div>
+                    <p class="text-xs text-slate-700 font-semibold" data-i18n="statStorage">আনলিমিটেড স্টোরেজ</p>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h2 id="section-title" class="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-900">
+                        <i class="fa-regular fa-images text-pink-500"></i>
+                        <span>ফটোস</span>
+                    </h2>
+                    <!-- Breadcrumb -->
+                    <div id="folder-breadcrumb" class="hidden flex items-center gap-1.5 text-xs liquid-glass px-3.5 py-1.5 rounded-full text-slate-800">
+                        <button onclick="selectFolder(null)" class="opacity-75 hover:opacity-100 font-medium" data-i18n="breadcrumbAll">সব</button>
+                        <i class="fa-solid fa-angle-right text-[10px] opacity-50"></i>
+                        <span id="active-folder-name" class="font-bold text-indigo-700"></span>
+                        <button onclick="selectFolder(null)" class="ml-1 opacity-60 hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="openFolderModal()" class="spring-btn liquid-glass px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-folder-plus text-amber-500"></i>
+                        <span data-i18n="btnNewFolder">নতুন ফোল্ডার</span>
+                    </button>
+
+                    <!-- Unified Filter Popover (Name A-Z & Date/Time Search) -->
+                    <div class="relative" id="filter-wrapper">
+                        <button type="button" onclick="toggleFilterMenu()" id="filter-btn" class="spring-btn liquid-glass px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-indigo-600"></i>
+                            <span data-i18n="btnFilter">ফিল্টার</span>
+                            <span id="filter-active-dot" class="hidden w-2 h-2 rounded-full bg-rose-500"></span>
+                        </button>
+
+                        <div id="filter-menu" class="hidden absolute right-0 mt-2.5 w-72 sm:w-80 liquid-glass-strong rounded-[26px] p-4 animate-modal z-40 space-y-3.5 text-slate-900">
+                            <div class="flex items-center justify-between border-b border-white/50 pb-2">
+                                <span class="text-xs font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-filter text-indigo-600"></i>
+                                    <span data-i18n="filterTitle">ফিল্টার ও সার্চ</span>
+                                </span>
+                                <button type="button" onclick="resetFilters()" class="spring-btn text-[11px] font-bold text-rose-600 hover:text-rose-700" data-i18n="filterReset">রিসেট</button>
+                            </div>
+
+                            <!-- Search & Sort by Name (A-Z) -->
+                            <div class="space-y-1.5">
+                                <label class="block text-[11px] font-bold text-slate-700" data-i18n="filterNameLabel">নাম দিয়ে খুঁজুন (A-Z)</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-font absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                                    <input type="text" id="filter-name-input" oninput="onFilterChange()" data-i18n-placeholder="phFilterName" placeholder="ফাইলের নাম লিখুন..." class="w-full pl-8 pr-3 py-2 rounded-2xl liquid-glass text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+                                    <button type="button" data-sort-opt="name_asc" onclick="setFilterSort('name_asc')" class="filter-sort-btn spring-btn liquid-glass-chip py-1.5 rounded-full text-[11px] font-semibold text-slate-800" data-i18n="sortNameAZ">নাম (A-Z)</button>
+                                    <button type="button" data-sort-opt="name_desc" onclick="setFilterSort('name_desc')" class="filter-sort-btn spring-btn liquid-glass-chip py-1.5 rounded-full text-[11px] font-semibold text-slate-800" data-i18n="sortNameZA">নাম (Z-A)</button>
+                                </div>
+                            </div>
+
+                            <!-- Search & Sort by Date & Time -->
+                            <div class="space-y-1.5 pt-1 border-t border-white/40">
+                                <label class="block text-[11px] font-bold text-slate-700" data-i18n="filterDateLabel">তারিখ ও সময় দিয়ে খুঁজুন</label>
+                                <input type="date" id="filter-date-input" onchange="onFilterChange()" class="w-full px-3 py-2 rounded-2xl liquid-glass text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                <input type="time" id="filter-time-input" onchange="onFilterChange()" class="w-full px-3 py-2 rounded-2xl liquid-glass text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+                                    <button type="button" data-sort-opt="newest" onclick="setFilterSort('newest')" class="filter-sort-btn spring-btn liquid-glass-chip py-1.5 rounded-full text-[11px] font-semibold text-slate-800" data-i18n="sortNewest">নতুন আগে</button>
+                                    <button type="button" data-sort-opt="oldest" onclick="setFilterSort('oldest')" class="filter-sort-btn spring-btn liquid-glass-chip py-1.5 rounded-full text-[11px] font-semibold text-slate-800" data-i18n="sortOldest">পুরোনো আগে</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-1 rounded-full liquid-glass">
+                        <button id="view-grid-btn" onclick="setViewMode('grid')" class="spring-btn w-8 h-8 rounded-full flex items-center justify-center text-xs bg-gradient-to-tr from-cyan-500 to-indigo-500 text-white shadow-sm" data-i18n-title="titleGrid" title="গ্রিড ভিউ">
+                            <i class="fa-solid fa-grip"></i>
+                        </button>
+                        <button id="view-list-btn" onclick="setViewMode('list')" class="spring-btn w-8 h-8 rounded-full flex items-center justify-center text-xs text-slate-700 hover:opacity-100" data-i18n-title="titleList" title="লিস্ট ভিউ">
+                            <i class="fa-solid fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Folders Grid -->
+            <div id="folders-section" class="mb-6 hidden">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-slate-600 mb-3 ml-1" data-i18n="foldersHeading">ফোল্ডারসমূহ (Folders)</p>
+                <div id="folders-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+            </div>
+
+            <!-- Files Container -->
+            <div id="files-container"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden flex-col items-center justify-center py-16 px-6 text-center liquid-glass rounded-[32px] mt-4 animate-modal">
+                <div class="w-20 h-20 rounded-[26px] liquid-glass-chip text-cyan-600 flex items-center justify-center text-4xl mb-4">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <h3 id="empty-title" class="text-lg font-bold mb-1 text-slate-900">এই সেকশনে এখনো কোনো ফাইল নেই</h3>
+                <p id="empty-desc" class="text-sm text-slate-700 max-w-sm mb-6">
+                    যেকোনো বড় ভিডিও, হাই-রেজুলেশন ছবি বা ডকুমেন্ট টেনে ছেড়ে দিন অথবা নিচের <strong>+ আপলোড</strong> বাটনে ক্লিক করুন।
+                </p>
+                <button onclick="openUploadModal()" class="spring-btn px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/30 flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i>
+                    <span data-i18n="btnUploadFiles">ফাইল আপলোড করুন</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- ==================== iOS 27 FLOATING BOTTOM DOCK SLIDER ==================== -->
+        <nav class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[420px]">
+            <div class="liquid-glass-strong rounded-dock p-1.5 flex items-center justify-between relative">
+                <!-- Draggable / Slidable 3-Tab Track (Photos -> Videos -> Files) -->
+                <div id="dock-tabs-track" class="flex-1 flex items-center relative select-none" style="touch-action: none;">
+                    <!-- Morphing Active Pill -->
+                    <div id="dock-slider" class="dock-pill-indicator absolute top-0 bottom-0 left-0 rounded-[26px] pointer-events-none transition-all duration-200"></div>
+
+                    <button data-tab="photos" onclick="switchSection('photos')" class="dock-tab spring-btn relative z-10 flex-1 py-2.5 px-2 rounded-[26px] flex flex-col items-center justify-center gap-0.5 text-white">
+                        <i class="fa-regular fa-images text-base sm:text-lg"></i>
+                        <span class="text-[10px] sm:text-[11px] font-semibold" data-i18n="dockPhotos">ফটোস</span>
+                    </button>
+
+                    <button data-tab="videos" onclick="switchSection('videos')" class="dock-tab spring-btn relative z-10 flex-1 py-2.5 px-2 rounded-[26px] flex flex-col items-center justify-center gap-0.5 text-slate-700">
+                        <i class="fa-solid fa-film text-base sm:text-lg"></i>
+                        <span class="text-[10px] sm:text-[11px] font-semibold" data-i18n="dockVideos">ভিডিওস</span>
+                    </button>
+
+                    <button data-tab="documents" onclick="switchSection('documents')" class="dock-tab spring-btn relative z-10 flex-1 py-2.5 px-2 rounded-[26px] flex flex-col items-center justify-center gap-0.5 text-slate-700">
+                        <i class="fa-regular fa-file-lines text-base sm:text-lg"></i>
+                        <span class="text-[10px] sm:text-[11px] font-semibold" data-i18n="dockDocs">ফাইলস</span>
+                    </button>
+                </div>
+
+                <div class="w-px h-8 bg-slate-500/20 mx-1.5 relative z-10"></div>
+
+                <!-- Glowing + Upload Button -->
+                <button onclick="openUploadModal()" data-i18n-title="titleUpload" title="আপলোড করুন" class="spring-btn relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-emerald-400 via-cyan-500 to-indigo-500 text-white shadow-lg shadow-cyan-500/40 flex items-center justify-center text-xl shrink-0 mr-0.5">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ==================== MODAL: MULTI-FILE UPLOAD QUEUE ==================== -->
+    <div id="upload-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/25 backdrop-blur-md">
+        <div class="w-full max-w-lg liquid-glass-strong rounded-[30px] p-6 animate-modal text-slate-900">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-cyan-600"></i>
+                    <span data-i18n="uploadModalTitle">ফাইল আপলোড (Large File Ready)</span>
+                </h3>
+                <button onclick="closeUploadModal()" class="spring-btn w-8 h-8 rounded-full liquid-glass flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5 ml-1" data-i18n="uploadFolderLabel">ফোল্ডার নির্বাচন করুন (ঐচ্ছিক)</label>
+                <select id="upload-folder-select" class="w-full px-4 py-2.5 rounded-2xl liquid-glass text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    <option value="" class="text-slate-900 bg-white">মূল স্টোরেজ (Root)</option>
+                </select>
+            </div>
+
+            <label for="file-picker" class="spring-btn flex flex-col items-center justify-center border-2 border-dashed border-cyan-500/70 rounded-[24px] p-8 cursor-pointer liquid-glass hover:bg-white/30 text-center">
+                <div class="w-14 h-14 rounded-2xl liquid-glass-chip text-cyan-600 flex items-center justify-center text-2xl mb-3">
+                    <i class="fa-solid fa-file-arrow-up"></i>
+                </div>
+                <p class="font-bold text-sm text-slate-900" data-i18n="uploadPickTitle">ফাইল বেছে নিতে ক্লিক করুন বা ছেড়ে দিন</p>
+                <p class="text-xs text-slate-700 mt-1" data-i18n="uploadPickDesc">বড় ভিডিও, হাই-রেস ছবি, PDF, ZIP সবকিছু সাপোর্ট করে</p>
+                <input type="file" id="file-picker" multiple class="hidden" onchange="handleFilesUpload(this.files)">
+            </label>
+
+            <!-- Upload Queue -->
+            <div id="upload-queue" class="hidden mt-4 max-h-48 overflow-y-auto space-y-2 pr-1"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CREATE FOLDER ==================== -->
+    <div id="folder-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/25 backdrop-blur-md">
+        <div class="w-full max-w-md liquid-glass-strong rounded-[30px] p-6 animate-modal text-slate-900">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-folder-plus text-amber-500"></i>
+                    <span data-i18n="folderModalTitle">নতুন ফোল্ডার তৈরি</span>
+                </h3>
+                <button onclick="closeFolderModal()" class="spring-btn w-8 h-8 rounded-full liquid-glass flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleCreateFolder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5 ml-1" data-i18n="folderNameLabel">ফোল্ডারের নাম</label>
+                    <input type="text" id="folder-name-input" required data-i18n-placeholder="phFolderName" placeholder="যেমন: পারিবারিক ছবি, ট্যুর ভিডিও..." class="w-full px-4 py-3 rounded-2xl liquid-glass text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 placeholder:text-slate-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-2 ml-1" data-i18n="folderColorLabel">রঙ নির্বাচন করুন</label>
+                    <div class="flex items-center gap-3" id="folder-color-picker">
+                        <button type="button" data-color="amber" class="spring-btn w-8 h-8 rounded-full bg-amber-400 ring-2 ring-offset-2 ring-amber-400"></button>
+                        <button type="button" data-color="cyan" class="spring-btn w-8 h-8 rounded-full bg-cyan-400"></button>
+                        <button type="button" data-color="indigo" class="spring-btn w-8 h-8 rounded-full bg-indigo-500"></button>
+                        <button type="button" data-color="pink" class="spring-btn w-8 h-8 rounded-full bg-pink-500"></button>
+                        <button type="button" data-color="emerald" class="spring-btn w-8 h-8 rounded-full bg-emerald-400"></button>
+                        <button type="button" data-color="purple" class="spring-btn w-8 h-8 rounded-full bg-purple-500"></button>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeFolderModal()" class="spring-btn px-4 py-2.5 rounded-full liquid-glass text-xs font-semibold" data-i18n="btnCancel">বাতিল</button>
+                    <button type="submit" class="spring-btn px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-500/25" data-i18n="btnCreate">তৈরি করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: MOVE FILE TO FOLDER ==================== -->
+    <div id="move-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/25 backdrop-blur-md">
+        <div class="w-full max-w-sm liquid-glass-strong rounded-[30px] p-6 animate-modal text-slate-900">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-folder-tree text-cyan-600"></i>
+                    <span data-i18n="moveModalTitle">ফোল্ডারে সরান (Move)</span>
+                </h3>
+                <button onclick="closeMoveModal()" class="spring-btn w-8 h-8 rounded-full liquid-glass flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="move-file-name" class="text-xs text-slate-700 truncate mb-3"></p>
+            <div id="move-folder-list" class="space-y-2 max-h-56 overflow-y-auto mb-4"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: FULLSCREEN PREVIEW ==================== -->
+    <div id="preview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-xl">
+        <div class="w-full max-w-5xl flex flex-col max-h-[92vh] animate-modal">
+            <div class="liquid-glass-strong rounded-full px-4 py-2.5 flex items-center justify-between text-slate-900 mb-3">
+                <div class="truncate pr-4 pl-2">
+                    <h4 id="preview-title" class="font-bold text-sm truncate">ফাইলের নাম</h4>
+                    <p id="preview-meta" class="text-[11px] text-slate-700">সাইজ ও তারিখ</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="preview-fav-btn" class="spring-btn w-9 h-9 rounded-full liquid-glass-chip flex items-center justify-center text-slate-700 hover:text-rose-500" data-i18n-title="titleFav" title="ফেভারিট">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button id="preview-download-btn" class="spring-btn px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md">
+                        <i class="fa-solid fa-download"></i>
+                        <span class="hidden sm:inline" data-i18n="btnDownload">ডাউনলোড</span>
+                    </button>
+                    <button onclick="closePreviewModal()" class="spring-btn w-9 h-9 rounded-full liquid-glass-chip hover:bg-rose-500 hover:text-white text-slate-800 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="preview-body" class="flex-1 flex items-center justify-center overflow-hidden rounded-[28px] liquid-glass min-h-[300px] p-2"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRM DELETE ==================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-white/25 backdrop-blur-md">
+        <div class="w-full max-w-sm liquid-glass-strong rounded-[30px] p-6 text-center animate-modal text-slate-900">
+            <div class="w-14 h-14 rounded-2xl bg-rose-500/20 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-3 border border-rose-500/30">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 id="confirm-title" class="text-lg font-bold mb-1">মুছে ফেলতে চান?</h3>
+            <p id="confirm-desc" class="text-xs text-slate-700 mb-5">এই কাজটি আর ফিরিয়ে আনা যাবে না।</p>
+            <div class="flex gap-2.5 justify-center">
+                <button onclick="closeConfirmModal()" class="spring-btn flex-1 py-2.5 rounded-full liquid-glass text-xs font-semibold" data-i18n="btnNoKeep">না, থাক</button>
+                <button id="confirm-yes-btn" class="spring-btn flex-1 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow-lg shadow-rose-500/30" data-i18n="btnYesDelete">হ্যাঁ, মুছুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: TELEGRAM CLOUD STORAGE SETTINGS ==================== -->
+    <div id="tg-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/25 backdrop-blur-md">
+        <div class="w-full max-w-md liquid-glass-strong rounded-[30px] p-6 animate-modal text-slate-900">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-brands fa-telegram text-sky-600 text-xl"></i>
+                    <span data-i18n="tgTitle">Telegram Cloud সেটিংস</span>
+                </h3>
+                <button onclick="closeTelegramModal()" class="spring-btn w-8 h-8 rounded-full liquid-glass flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="liquid-glass rounded-2xl p-3 mb-4 text-[11px] text-slate-700 leading-relaxed flex items-start gap-2">
+                <i class="fa-solid fa-circle-info text-sky-600 mt-0.5 shrink-0"></i>
+                <span data-i18n="tgSecurityNote">এখানে সরাসরি আপনার Bot Token ও Channel Chat ID বসান (কোনো Worker বা সার্ভার লাগবে না, সর্বোচ্চ আপলোড 50 MB)। ফাইলটি শুধু নিজের কাছে প্রাইভেট রাখুন।</span>
+            </div>
+
+            <form onsubmit="saveTelegramConfig(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5 ml-1" data-i18n="tgWorkerLabel">Bot Token (BotFather থেকে)</label>
+                    <input type="text" id="tg-bot-token" placeholder="123456789:AAH..." class="w-full px-4 py-2.5 rounded-2xl liquid-glass text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder:text-slate-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5 ml-1" data-i18n="tgApiKeyLabel">Channel Chat ID</label>
+                    <input type="text" id="tg-chat-id" placeholder="-1001234567890" class="w-full px-4 py-2.5 rounded-2xl liquid-glass text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder:text-slate-500">
+                </div>
+
+
+
+                <label class="flex items-center gap-2.5 cursor-pointer select-none px-1">
+                    <input type="checkbox" id="tg-enabled-toggle" class="w-4 h-4 accent-sky-600 rounded">
+                    <span class="text-xs font-semibold text-slate-800" data-i18n="tgEnableLabel">নতুন আপলোডগুলো Telegram-এ সংরক্ষণ করুন</span>
+                </label>
+
+                <div class="flex items-center justify-between gap-2 pt-2">
+                    <button type="button" onclick="testTelegramConnection()" class="spring-btn px-3.5 py-2 rounded-full liquid-glass text-xs font-bold text-sky-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-plug"></i>
+                        <span data-i18n="tgTestBtn">টেস্ট</span>
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeTelegramModal()" class="spring-btn px-4 py-2 rounded-full liquid-glass text-xs font-semibold" data-i18n="btnCancel">বাতিল</button>
+                        <button type="submit" class="spring-btn px-5 py-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xs font-bold shadow-lg shadow-sky-500/25" data-i18n="tgSaveBtn">সেভ করুন</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== APP SCRIPT (i18n + IndexedDB + Fast Liquid Animations) ==================== -->
+    <script>
+        /* ==================== INTERNATIONALIZATION (BN / EN) ==================== */
+        let currentLang = localStorage.getItem('amarcloud_lang') === 'en' ? 'en' : 'bn';
+
+        const I18N = {
+            bn: {
+                pageTitle: 'আমার ক্লাউড | Amar Cloud Storage',
+                brandName: 'আমার ক্লাউড',
+                brandSubtitle: 'iOS 27 Liquid Glass • আনলিমিটেড লোকাল ক্লাউড স্টোরেজ',
+                dropTitle: 'ফাইল এখানে ছেড়ে দিন!',
+                dropDesc: 'যে কোনো সাইজের ছবি, ভিডিও বা ডকুমেন্ট সাথে সাথে আপনার IndexedDB ক্লাউডে সংরক্ষিত হবে।',
+                socialTitle: 'সোশ্যাল মিডিয়া',
+                noticeTitle: 'নোটিশ ও অ্যানাউন্সমেন্ট',
+                noticeAuthText: 'নতুন সুপার ফাস্ট লিকুইড গ্লাস আপডেট লাইভ! আমাদের সোশ্যাল চ্যানেলগুলোতে যুক্ত থাকুন।',
+                noticeBarTitle: 'নোটিশ / অ্যানাউন্সমেন্ট',
+                noticeBadge: 'নতুন আপডেট',
+                noticeDashText: 'পুরোপুরি লিকুইড গ্লাস থিম ও সুপার ফাস্ট অ্যানিমেশন চালু হয়েছে! আপনার প্রিয় ছবি ও ফাইল ফেভারিটস সেকশনে সেভ করে রাখুন।',
+                pinStorage: 'আনলিমিটেড স্টোরেজ',
+                pinFast: 'সুপার ফাস্ট',
+                pinFavorites: 'ফেভারিটস',
+                pinFavCollection: 'ফেভারিটস কালেকশন',
+                pinUltraFast: 'আল্ট্রা ফাস্ট UI',
+                tabLogin: 'লগইন',
+                tabSignup: 'নতুন অ্যাকাউন্ট',
+                labelName: 'আপনার নাম (Full Name)',
+                phName: 'যেমন: তানভীর আহমেদ',
+                labelEmail: 'ইমেইল অ্যাড্রেস (Email)',
+                labelPassword: 'পাসওয়ার্ড (Password)',
+                phPassword: 'কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড',
+                btnLogin: 'প্রবেশ করুন',
+                btnSignup: 'অ্যাকাউন্ট তৈরি করুন',
+                orDivider: 'অথবা',
+                btnGuest: 'অতিথি হিসেবে প্রবেশ করুন',
+                footerBadge: 'IndexedDB সুরক্ষিত • Liquid Glass Light',
+                phSearch: 'ফাইল বা ফোল্ডার খুঁজুন...',
+                btnLogout: 'লগআউট করুন',
+                statPhotos: 'ফটোস (Photos)',
+                statVideos: 'ভিডিওস (Videos)',
+                statDocs: 'ফাইলস',
+                statFavorites: 'ফেভারিটস (Favorites)',
+                statStorage: 'আনলিমিটেড স্টোরেজ',
+                secPhotos: 'ফটোস',
+                secVideos: 'ভিডিওস',
+                secDocs: 'ফাইলস',
+                secFavorites: 'ফেভারিটস',
+                breadcrumbAll: 'সব',
+                btnNewFolder: 'নতুন ফোল্ডার',
+                sortNewest: 'তারিখ (নতুন আগে)',
+                sortOldest: 'তারিখ (পুরোনো আগে)',
+                sortName: 'নাম (A-Z)',
+                sortSize: 'সাইজ (বড় আগে)',
+                btnFilter: 'ফিল্টার',
+                filterTitle: 'ফিল্টার ও সার্চ',
+                filterReset: 'রিসেট',
+                filterNameLabel: 'নাম দিয়ে খুঁজুন (A-Z)',
+                phFilterName: 'ফাইলের নাম লিখুন...',
+                sortNameAZ: 'নাম (A-Z)',
+                sortNameZA: 'নাম (Z-A)',
+                filterDateLabel: 'তারিখ ও সময় দিয়ে খুঁজুন',
+                tgTitle: 'Telegram Cloud সেটিংস',
+                tgBtnLabel: 'টেলিগ্রাম',
+                tgSecurityNote: 'এখানে সরাসরি আপনার Bot Token ও Channel Chat ID বসান (কোনো Worker বা সার্ভার লাগবে না, সর্বোচ্চ আপলোড 50 MB)। ফাইলটি শুধু নিজের কাছে প্রাইভেট রাখুন।',
+                tgWorkerLabel: 'Bot Token (BotFather থেকে)',
+                tgApiKeyLabel: 'Channel Chat ID',
+                tgEnableLabel: 'নতুন আপলোডগুলো Telegram-এ সংরক্ষণ করুন',
+                tgTestBtn: 'টেস্ট',
+                tgSaveBtn: 'সেভ করুন',
+                tgSavedToast: 'Telegram Cloud সেটিংস সেভ হয়েছে!',
+                tgTestOk: 'Telegram বট ও চ্যানেল সংযোগ সফল!',
+                tgTestFail: 'সংযোগ ব্যর্থ! Bot Token, Chat ID এবং বটটি চ্যানেলে Admin কি না চেক করুন।',
+                tgLimit50MB: 'Telegram Bot API সর্বোচ্চ 50 MB আপলোড সাপোর্ট করে (লোকালে সেভ হয়েছে)।',
+                tgSyncedBadge: 'Telegram-এ সংরক্ষিত',
+                titleGrid: 'গ্রিড ভিউ',
+                titleList: 'লিস্ট ভিউ',
+                foldersHeading: 'ফোল্ডারসমূহ (Folders)',
+                emptyDefaultTitle: 'এই সেকশনে এখনো কোনো ফাইল নেই',
+                emptyDefaultDesc: 'যেকোনো বড় ভিডিও, হাই-রেজুলেশন ছবি বা ডকুমেন্ট টেনে ছেড়ে দিন অথবা নিচের <strong>+ আপলোড</strong> বাটনে ক্লিক করুন।',
+                emptyFavTitle: 'এখনো কোনো ফেভারিট ফাইল নেই',
+                emptyFavDesc: 'যেকোনো ছবি, ভিডিও বা ফাইলের হার্ট (♥) আইকনে ক্লিক করে এখানে ফেভারিটস তালিকায় সংরক্ষণ করুন।',
+                btnUploadFiles: 'ফাইল আপলোড করুন',
+                dockPhotos: 'ফটোস',
+                dockVideos: 'ভিডিওস',
+                dockDocs: 'ফাইলস',
+                dockFavorites: 'ফেভারিটস',
+                titleUpload: 'আপলোড করুন',
+                uploadModalTitle: 'ফাইল আপলোড (Large File Ready)',
+                uploadFolderLabel: 'ফোল্ডার নির্বাচন করুন (ঐচ্ছিক)',
+                rootStorage: 'মূল স্টোরেজ (Root)',
+                uploadPickTitle: 'ফাইল বেছে নিতে ক্লিক করুন বা ছেড়ে দিন',
+                uploadPickDesc: 'বড় ভিডিও, হাই-রেস ছবি, PDF, ZIP সবকিছু সাপোর্ট করে',
+                folderModalTitle: 'নতুন ফোল্ডার তৈরি',
+                folderNameLabel: 'ফোল্ডারের নাম',
+                phFolderName: 'যেমন: পারিবারিক ছবি, ট্যুর ভিডিও...',
+                folderColorLabel: 'রঙ নির্বাচন করুন',
+                btnCancel: 'বাতিল',
+                btnCreate: 'তৈরি করুন',
+                moveModalTitle: 'ফোল্ডারে সরান (Move)',
+                moveFilePrefix: 'ফাইল:',
+                btnDownload: 'ডাউনলোড',
+                btnDownloadFull: 'ডাউনলোড করুন',
+                docPreviewLabel: 'ডকুমেন্ট প্রিভিউ',
+                titleFav: 'ফেভারিট',
+                titleMove: 'ফোল্ডারে সরান',
+                titleDelete: 'মুছুন',
+                btnNoKeep: 'না, থাক',
+                btnYesDelete: 'হ্যাঁ, মুছুন',
+                defaultUser: 'ব্যবহারকারী',
+                guestName: 'অতিথি ব্যবহারকারী',
+                justNow: 'এইমাত্র',
+                folderFallback: 'ফোল্ডার',
+                errEmailExists: 'এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে!',
+                errBadCreds: 'ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!',
+                errDb: 'ডেটাবেস ত্রুটি হয়েছে। আবার চেষ্টা করুন।',
+                toastSignupOk: 'নতুন অ্যাকাউন্ট তৈরি ও লগইন সফল!',
+                toastWelcome: 'স্বাগতম, {name}!',
+                toastGuest: 'অতিথি মোডে প্রবেশ করেছেন',
+                toastLogout: 'সফলভাবে লগআউট হয়েছে',
+                toastFavAdd: 'ফেভারিটসে যোগ করা হয়েছে!',
+                toastFavRemove: 'ফেভারিটস থেকে সরানো হয়েছে',
+                toastFolderCreated: '"{name}" ফোল্ডার তৈরি হয়েছে!',
+                toastUploadDone: '{count}টি ফাইল সফলভাবে আপলোড হয়েছে!',
+                toastUploadFail: '{name} সেভ করা যায়নি',
+                toastUploadFailedShort: 'ব্যর্থ',
+                toastMoved: 'ফাইলটি নতুন ফোল্ডারে সরানো হয়েছে!',
+                toastDownload: 'ডাউনলোড শুরু হয়েছে!',
+                toastFileDeleted: 'ফাইল মুছে ফেলা হয়েছে',
+                toastFolderDeleted: 'ফোল্ডার মুছে ফেলা হয়েছে',
+                confirmDelFileTitle: '"{name}" মুছবেন?',
+                confirmDelFileDesc: 'ফাইলটি আপনার IndexedDB স্টোরেজ থেকে স্থায়ীভাবে মুছে যাবে।',
+                confirmDelFolderTitle: '"{name}" ফোল্ডার মুছবেন?',
+                confirmDelFolderDesc: 'ফোল্ডারটি মুছে যাবে, তবে ভেতরের ফাইলগুলো নিরাপদ থাকবে।'
+            },
+            en: {
+                pageTitle: 'Amar Cloud | iOS 27 Liquid Glass Storage',
+                brandName: 'Amar Cloud',
+                brandSubtitle: 'iOS 27 Liquid Glass • Unlimited Local Cloud Storage',
+                dropTitle: 'Drop files here!',
+                dropDesc: 'Photos, videos, or documents of any size will be saved instantly in your IndexedDB cloud.',
+                socialTitle: 'Social Media',
+                noticeTitle: 'Notice & Announcements',
+                noticeAuthText: 'New ultra-fast Liquid Glass update is live! Follow our social channels below.',
+                noticeBarTitle: 'Notice / Announcement',
+                noticeBadge: 'New Update',
+                noticeDashText: 'Pure Liquid Glass light theme and ultra-fast animations are live! Heart your best photos and files to keep them in Favorites.',
+                pinStorage: 'Unlimited Storage',
+                pinFast: 'Super Fast',
+                pinFavorites: 'Favorites',
+                pinFavCollection: 'Favorites Collection',
+                pinUltraFast: 'Ultra Fast UI',
+                tabLogin: 'Login',
+                tabSignup: 'Create Account',
+                labelName: 'Full Name',
+                phName: 'e.g. Tanvir Ahmed',
+                labelEmail: 'Email Address',
+                labelPassword: 'Password',
+                phPassword: 'At least 4 characters',
+                btnLogin: 'Sign In',
+                btnSignup: 'Create Account',
+                orDivider: 'OR',
+                btnGuest: 'Continue as Guest',
+                footerBadge: 'IndexedDB Secured • Liquid Glass Light',
+                phSearch: 'Search files or folders...',
+                btnLogout: 'Log Out',
+                statPhotos: 'Photos',
+                statVideos: 'Videos',
+                statDocs: 'Files',
+                statFavorites: 'Favorites',
+                statStorage: 'Unlimited Storage',
+                secPhotos: 'Photos',
+                secVideos: 'Videos',
+                secDocs: 'Files',
+                secFavorites: 'Favorites',
+                breadcrumbAll: 'All',
+                btnNewFolder: 'New Folder',
+                sortNewest: 'Date (Newest)',
+                sortOldest: 'Date (Oldest)',
+                sortName: 'Name (A-Z)',
+                sortSize: 'Size (Largest)',
+                btnFilter: 'Filter',
+                filterTitle: 'Filter & Search',
+                filterReset: 'Reset',
+                filterNameLabel: 'Search by Name (A-Z)',
+                phFilterName: 'Type file name...',
+                sortNameAZ: 'Name (A-Z)',
+                sortNameZA: 'Name (Z-A)',
+                filterDateLabel: 'Filter by Date & Time',
+                tgTitle: 'Telegram Cloud Settings',
+                tgBtnLabel: 'Telegram',
+                tgSecurityNote: 'Enter your Bot Token and Channel Chat ID directly here (no Worker or server needed, max upload 50 MB). Keep this HTML file private.',
+                tgWorkerLabel: 'Bot Token (from BotFather)',
+                tgApiKeyLabel: 'Channel Chat ID',
+                tgEnableLabel: 'Save new uploads to Telegram Cloud',
+                tgTestBtn: 'Test',
+                tgSaveBtn: 'Save',
+                tgSavedToast: 'Telegram Cloud settings saved!',
+                tgTestOk: 'Telegram Bot & Channel connected!',
+                tgTestFail: 'Connection failed! Check Bot Token, Chat ID, and Admin permission.',
+                tgLimit50MB: 'Telegram Bot API supports max 50 MB (saved locally).',
+                tgSyncedBadge: 'Saved on Telegram',
+                titleGrid: 'Grid View',
+                titleList: 'List View',
+                foldersHeading: 'Folders',
+                emptyDefaultTitle: 'No files in this section yet',
+                emptyDefaultDesc: 'Drag and drop large videos, high-res photos, or documents, or click the <strong>+ Upload</strong> button below.',
+                emptyFavTitle: 'No favorite files yet',
+                emptyFavDesc: 'Click the heart (♥) icon on any photo, video, or file to save it here in your Favorites.',
+                btnUploadFiles: 'Upload Files',
+                dockPhotos: 'Photos',
+                dockVideos: 'Videos',
+                dockDocs: 'Files',
+                dockFavorites: 'Favorites',
+                titleUpload: 'Upload',
+                uploadModalTitle: 'Upload Files (Large File Ready)',
+                uploadFolderLabel: 'Select Folder (Optional)',
+                rootStorage: 'Root Storage',
+                uploadPickTitle: 'Click or drop files to select',
+                uploadPickDesc: 'Supports large videos, high-res photos, PDF, ZIP & more',
+                folderModalTitle: 'Create New Folder',
+                folderNameLabel: 'Folder Name',
+                phFolderName: 'e.g. Family Photos, Tour Videos...',
+                folderColorLabel: 'Choose Color',
+                btnCancel: 'Cancel',
+                btnCreate: 'Create',
+                moveModalTitle: 'Move to Folder',
+                moveFilePrefix: 'File:',
+                btnDownload: 'Download',
+                btnDownloadFull: 'Download File',
+                docPreviewLabel: 'Document Preview',
+                titleFav: 'Favorite',
+                titleMove: 'Move to folder',
+                titleDelete: 'Delete',
+                btnNoKeep: 'Cancel',
+                btnYesDelete: 'Yes, Delete',
+                defaultUser: 'User',
+                guestName: 'Guest User',
+                justNow: 'Just now',
+                folderFallback: 'Folder',
+                errEmailExists: 'An account with this email already exists!',
+                errBadCreds: 'Invalid email or password!',
+                errDb: 'Database error. Please try again.',
+                toastSignupOk: 'Account created and signed in!',
+                toastWelcome: 'Welcome, {name}!',
+                toastGuest: 'Entered in Guest Mode',
+                toastLogout: 'Logged out successfully',
+                toastFavAdd: 'Added to Favorites!',
+                toastFavRemove: 'Removed from Favorites',
+                toastFolderCreated: 'Folder "{name}" created!',
+                toastUploadDone: '{count} file(s) uploaded successfully!',
+                toastUploadFail: 'Failed to save {name}',
+                toastUploadFailedShort: 'Failed',
+                toastMoved: 'File moved to folder!',
+                toastDownload: 'Download started!',
+                toastFileDeleted: 'File deleted',
+                toastFolderDeleted: 'Folder deleted',
+                confirmDelFileTitle: 'Delete "{name}"?',
+                confirmDelFileDesc: 'This file will be permanently removed from your IndexedDB storage.',
+                confirmDelFolderTitle: 'Delete folder "{name}"?',
+                confirmDelFolderDesc: 'The folder will be removed, while files inside remain safe.'
+            }
+        };
+
+        function t(key, vars = {}) {
+            let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.bn[key] || key;
+            Object.keys(vars).forEach(k => {
+                str = str.replaceAll(`{${k}}`, vars[k]);
+            });
+            return str;
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'bn';
+            localStorage.setItem('amarcloud_lang', currentLang);
+            applyLanguage();
+            updateFilterButtonsUI();
+            updateTelegramStatusDot();
+        }
+
+        function applyLanguage() {
+            document.documentElement.lang = currentLang;
+            document.title = t('pageTitle');
+
+            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+                if (btn.dataset.langBtn === currentLang) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = t(key);
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                el.setAttribute('placeholder', t(key));
+            });
+
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                el.setAttribute('title', t(key));
+            });
+
+            // Sync Auth submit button label with mode
+            const submitBtn = document.getElementById('auth-submit-btn');
+            if (submitBtn) {
+                submitBtn.innerHTML = (true)
+                    ? `<span>${t('btnLogin')}</span><i class="fa-solid fa-arrow-right"></i>`
+                    : `<span>${t('btnSignup')}</span><i class="fa-solid fa-user-plus"></i>`;
+            }
+
+            // Refresh section heading & dynamic lists
+            updateSectionTitle();
+            if (currentUser) {
+                if (currentUser.isGuest) {
+                    const gName = t('guestName');
+                    document.getElementById('user-display-name').textContent = gName;
+                    document.getElementById('menu-user-name').textContent = gName;
+                }
+                renderFolders();
+                updateUploadFolderDropdown();
+                renderContent();
+                requestAnimationFrame(() => updateDockSlider());
+            }
+        }
+
+        /* ==================== GLOBAL FAST LIQUID RIPPLE ==================== */
+        document.addEventListener('pointerdown', (e) => {
+            const target = e.target.closest('button, a, .spring-btn, .media-card, label[for="file-picker"]');
+            if (!target) return;
+            const ripple = document.createElement('span');
+            ripple.className = 'liquid-ripple';
+            ripple.style.left = `${e.clientX}px`;
+            ripple.style.top = `${e.clientY}px`;
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 300);
+        });
+
+        /* ==================== INDEXEDDB SETUP (AmarCloudDB) ==================== */
+        const DB_NAME = 'AmarCloudDB';
+        const DB_VERSION = 1;
+        let db = null;
+
+        function openDatabase() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, DB_VERSION);
+                req.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains('users')) {
+                        database.createObjectStore('users', { keyPath: 'email' });
+                    }
+                    if (!database.objectStoreNames.contains('folders')) {
+                        const fStore = database.createObjectStore('folders', { keyPath: 'id' });
+                        fStore.createIndex('userEmail', 'userEmail', { unique: false });
+                    }
+                    if (!database.objectStoreNames.contains('files')) {
+                        const fileStore = database.createObjectStore('files', { keyPath: 'id' });
+                        fileStore.createIndex('userEmail', 'userEmail', { unique: false });
+                    }
+                };
+                req.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve(db);
+                };
+                req.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        function idbPut(storeName, data) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const req = store.put(data);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function idbGet(storeName, key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const req = tx.objectStore(storeName).get(key);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function idbGetAllByUser(storeName, userEmail) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const index = tx.objectStore(storeName).index('userEmail');
+                const req = index.getAll(userEmail);
+                req.onsuccess = () => resolve(req.result || []);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function idbDelete(storeName, key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const req = tx.objectStore(storeName).delete(key);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        /* ==================== APP STATE ==================== */
+        let currentUser = null;
+        let authMode = 'login';
+        let activeSection = 'photos';
+        let activeFolderId = null;
+        let viewMode = 'grid';
+        let selectedFolderColor = 'amber';
+        let foldersList = [];
+        let filesList = [];
+        let activeObjectUrls = [];
+        let movingFileId = null;
+        let pendingDeleteAction = null;
+        let currentSortBy = 'newest';
+
+        /* ==================== DIRECT TELEGRAM BOT API (NO WORKER) ==================== */
+        // চাইলে নিচে সরাসরি আপনার Bot Token ও Chat ID বসিয়েও রাখতে পারেন:
+        const DEFAULT_TG_BOT_TOKEN = '';
+        const DEFAULT_TG_CHAT_ID = '';
+        // আনলিমিটেড ক্রস-ডিভাইস ফাইল লিস্ট সিঙ্কের জন্য Firebase Realtime Database URL এখানে বসান (ঐচ্ছিক):
+        const DEFAULT_FIREBASE_DB_URL = 'https://cloud-16149-default-rtdb.firebaseio.com';
+
+        function getFirebaseDbUrl() {
+            return (DEFAULT_FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
+        }
+
+        function getFirebaseChatKey(chatId) {
+            return String(chatId || 'default').replace(/[^a-zA-Z0-9_-]/g, '_');
+        }
+
+        async function syncIndexToFirebase() {
+            const fbUrl = getFirebaseDbUrl();
+            if (!fbUrl || !currentUser || !currentUser.isTelegram) return false;
+            const cfg = getTelegramConfig();
+            const key = getFirebaseChatKey(cfg.chatId);
+            const payload = {
+                updatedAt: Date.now(),
+                folders: foldersList.map(fl => ({
+                    id: fl.id,
+                    name: fl.name,
+                    color: fl.color || 'amber',
+                    createdAt: fl.createdAt || Date.now()
+                })),
+                files: filesList
+                    .filter(fi => fi.tgFileId)
+                    .map(fi => ({
+                        id: fi.id,
+                        name: fi.name,
+                        size: fi.size || 0,
+                        type: fi.type || 'application/octet-stream',
+                        category: fi.category || 'documents',
+                        folderId: fi.folderId || null,
+                        isFavorite: !!fi.isFavorite,
+                        tgFileId: fi.tgFileId,
+                        tgMessageId: fi.tgMessageId || null,
+                        tgChunks: Array.isArray(fi.tgChunks) ? fi.tgChunks : null,
+                        createdAt: fi.createdAt || Date.now()
+                    }))
+            };
+            try {
+                const res = await fetch(`${fbUrl}/amarcloud/${key}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                return res.ok;
+            } catch (err) {
+                console.warn('Firebase sync error:', err);
+                return false;
+            }
+        }
+
+        async function loadIndexFromFirebase() {
+            const fbUrl = getFirebaseDbUrl();
+            if (!fbUrl || !currentUser || !currentUser.isTelegram) return false;
+            const cfg = getTelegramConfig();
+            const key = getFirebaseChatKey(cfg.chatId);
+            try {
+                const res = await fetch(`${fbUrl}/amarcloud/${key}.json`);
+                if (!res.ok) return false;
+                const data = await res.json();
+                if (!data) return true;
+                if (Array.isArray(data.folders)) {
+                    for (const fl of data.folders) {
+                        if (!fl || !fl.id) continue;
+                        if (!foldersList.find(x => x.id === fl.id)) {
+                            const folderRec = { ...fl, userEmail: currentUser.email };
+                            await idbPut('folders', folderRec);
+                            foldersList.push(folderRec);
+                        }
+                    }
+                }
+                if (Array.isArray(data.files)) {
+                    for (const fi of data.files) {
+                        if (!fi || !fi.id || !fi.tgFileId) continue;
+                        if (!filesList.find(x => x.id === fi.id)) {
+                            const fileRec = { ...fi, userEmail: currentUser.email, blob: null };
+                            await idbPut('files', fileRec);
+                            filesList.push(fileRec);
+                        }
+                    }
+                }
+                return true;
+            } catch (err) {
+                console.warn('Firebase load error:', err);
+                return false;
+            }
+        }
+
+        function getTelegramConfig() {
+            try {
+                const raw = localStorage.getItem('amarcloud_tg_config');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        botToken: (parsed.botToken || DEFAULT_TG_BOT_TOKEN || '').trim(),
+                        chatId: (parsed.chatId || DEFAULT_TG_CHAT_ID || '').trim(),
+                        enabled: !!parsed.enabled
+                    };
+                }
+                const hasDefaults = !!(DEFAULT_TG_BOT_TOKEN && DEFAULT_TG_CHAT_ID);
+                return {
+                    botToken: DEFAULT_TG_BOT_TOKEN.trim(),
+                    chatId: DEFAULT_TG_CHAT_ID.trim(),
+                    enabled: hasDefaults
+                };
+            } catch {
+                return {
+                    botToken: DEFAULT_TG_BOT_TOKEN.trim(),
+                    chatId: DEFAULT_TG_CHAT_ID.trim(),
+                    enabled: !!(DEFAULT_TG_BOT_TOKEN && DEFAULT_TG_CHAT_ID)
+                };
+            }
+        }
+
+        function isTelegramActive() {
+            const cfg = getTelegramConfig();
+            return !!(cfg.enabled && cfg.botToken && cfg.chatId);
+        }
+
+        function updateTelegramStatusDot() {
+            const dot = document.getElementById('tg-status-dot');
+            if (!dot) return;
+            if (isTelegramActive()) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 notice-dot';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+            }
+        }
+
+        function openTelegramModal() {
+            const cfg = getTelegramConfig();
+            document.getElementById('tg-bot-token').value = cfg.botToken || '';
+            document.getElementById('tg-chat-id').value = cfg.chatId || '';
+            const fbInput = document.getElementById('tg-firebase-url');
+            if (fbInput) fbInput.value = getFirebaseDbUrl();
+            document.getElementById('tg-enabled-toggle').checked = !!cfg.enabled;
+            document.getElementById('tg-modal').classList.remove('hidden');
+        }
+
+        function closeTelegramModal() {
+            document.getElementById('tg-modal').classList.add('hidden');
+        }
+
+        function saveTelegramConfig(e) {
+            e.preventDefault();
+            const botToken = document.getElementById('tg-bot-token').value.trim();
+            const chatId = document.getElementById('tg-chat-id').value.trim();
+            const enabled = document.getElementById('tg-enabled-toggle').checked && !!(botToken && chatId);
+            localStorage.setItem('amarcloud_tg_config', JSON.stringify({ botToken, chatId, enabled }));
+            const fbInput = document.getElementById('tg-firebase-url');
+            if (fbInput) {
+                const fbVal = fbInput.value.trim().replace(/\/+$/, '');
+                if (fbVal) localStorage.setItem('amarcloud_firebase_url', fbVal);
+                else localStorage.removeItem('amarcloud_firebase_url');
+            }
+            updateTelegramStatusDot();
+            closeTelegramModal();
+            showToast(t('tgSavedToast'));
+        }
+
+        async function testTelegramConnection() {
+            const botToken = document.getElementById('tg-bot-token').value.trim();
+            const chatId = document.getElementById('tg-chat-id').value.trim();
+            if (!botToken || !chatId) {
+                showToast(t('tgTestFail'), 'error');
+                return;
+            }
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${botToken}/getChat?chat_id=${encodeURIComponent(chatId)}`);
+                const data = await res.json();
+                if (res.ok && data.ok) showToast(t('tgTestOk'));
+                else showToast(data.description || t('tgTestFail'), 'error');
+            } catch {
+                showToast(t('tgTestFail'), 'error');
+            }
+        }
+
+        const TG_CHUNK_SIZE = 19 * 1024 * 1024; // 19 MB per chunk (safely under 20 MB Bot API getFile limit)
+
+        async function uploadSingleBlobToTelegram(blob, filename, maxRetries = 3) {
+            const cfg = getTelegramConfig();
+            let lastErr = null;
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+                try {
+                    const form = new FormData();
+                    form.append('chat_id', cfg.chatId);
+                    form.append('document', blob, filename);
+                    const res = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendDocument`, {
+                        method: 'POST',
+                        body: form
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.ok) throw new Error(data.description || 'Telegram upload error');
+                    const msg = data.result;
+                    const file_id =
+                        msg.document?.file_id ||
+                        msg.video?.file_id ||
+                        msg.audio?.file_id ||
+                        (msg.photo ? msg.photo[msg.photo.length - 1].file_id : null);
+                    return { ok: true, file_id, message_id: msg.message_id };
+                } catch (err) {
+                    lastErr = err;
+                    if (attempt < maxRetries) {
+                        await new Promise(r => setTimeout(r, 1200 * attempt));
+                    }
+                }
+            }
+            throw lastErr || new Error('Telegram upload error');
+        }
+
+        async function uploadToTelegram(file, onProgress) {
+            if (file.size <= TG_CHUNK_SIZE) {
+                const res = await uploadSingleBlobToTelegram(file, file.name);
+                if (onProgress) onProgress(100);
+                return res;
+            }
+            const totalParts = Math.ceil(file.size / TG_CHUNK_SIZE);
+            const chunks = [];
+            for (let i = 0; i < totalParts; i++) {
+                const start = i * TG_CHUNK_SIZE;
+                const end = Math.min(start + TG_CHUNK_SIZE, file.size);
+                const partBlob = file.slice(start, end);
+                const partName = `${file.name}.part${String(i + 1).padStart(2, '0')}of${String(totalParts).padStart(2, '0')}`;
+                const partRes = await uploadSingleBlobToTelegram(partBlob, partName);
+                chunks.push({ file_id: partRes.file_id, message_id: partRes.message_id });
+                if (onProgress) onProgress(Math.round(((i + 1) / totalParts) * 100), i + 1, totalParts);
+            }
+            return {
+                ok: true,
+                file_id: chunks[0].file_id,
+                message_id: chunks[0].message_id,
+                chunks
+            };
+        }
+
+        async function assembleTelegramChunksBlob(file) {
+            const buffers = [];
+            const total = file.tgChunks.length;
+            for (let i = 0; i < total; i++) {
+                const pct = Math.round(((i) / total) * 100);
+                showToast(
+                    currentLang === 'en'
+                        ? `Downloading part ${i + 1}/${total} (${pct}%)...`
+                        : `অংশ ${i + 1}/${total} ডাউনলোড হচ্ছে (${pct}%)...`,
+                    'info'
+                );
+                let ok = false;
+                let lastErr = null;
+                for (let attempt = 1; attempt <= 3; attempt++) {
+                    try {
+                        const chunkUrl = await getTelegramFileBlobUrl(file.tgChunks[i].file_id);
+                        const res = await fetch(chunkUrl);
+                        if (!res.ok) throw new Error(`Chunk ${i + 1} download failed`);
+                        buffers.push(await res.arrayBuffer());
+                        ok = true;
+                        break;
+                    } catch (err) {
+                        lastErr = err;
+                        if (attempt < 3) await new Promise(r => setTimeout(r, 1200 * attempt));
+                    }
+                }
+                if (!ok) throw lastErr || new Error(`Chunk ${i + 1} download failed`);
+            }
+            return new Blob(buffers, { type: file.type || 'application/octet-stream' });
+        }
+
+        async function getTelegramFileBlobUrl(tgFileId) {
+            const cfg = getTelegramConfig();
+            const metaRes = await fetch(`https://api.telegram.org/bot${cfg.botToken}/getFile?file_id=${encodeURIComponent(tgFileId)}`);
+            const meta = await metaRes.json();
+            if (!meta.ok) throw new Error(meta.description || 'Telegram getFile error');
+            return `https://api.telegram.org/file/bot${cfg.botToken}/${meta.result.file_path}`;
+        }
+
+        async function deleteFromTelegram(tgMessageId) {
+            if (!tgMessageId || !isTelegramActive()) return;
+            const cfg = getTelegramConfig();
+            try {
+                await fetch(`https://api.telegram.org/bot${cfg.botToken}/deleteMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: cfg.chatId, message_id: Number(tgMessageId) })
+                });
+            } catch (err) {
+                console.warn('Telegram delete failed:', err);
+            }
+        }
+
+        /* ==================== TELEGRAM CLOUD INDEX SYNC (PINNED MESSAGE) ==================== */
+        const TG_INDEX_PREFIX = 'AMARCLOUD_IDX_V1\n';
+        const TG_THUMB_CACHE = {};
+
+        function encodeTelegramIndex() {
+            const catCode = (c) => (c === 'photos' ? 'p' : c === 'videos' ? 'v' : 'd');
+            const payload = {
+                f: foldersList.map(fl => ({ i: fl.id, n: fl.name, c: fl.color || 'amber', a: fl.createdAt || Date.now() })),
+                m: filesList
+                    .filter(fi => fi.tgFileId)
+                    .map(fi => ({
+                        i: fi.id,
+                        n: fi.name,
+                        s: fi.size || 0,
+                        t: fi.type || 'application/octet-stream',
+                        k: catCode(fi.category),
+                        f: fi.folderId || '',
+                        v: fi.isFavorite ? 1 : 0,
+                        a: fi.createdAt || Date.now(),
+                        g: fi.tgFileId,
+                        d: fi.tgMessageId || 0
+                    }))
+            };
+            return TG_INDEX_PREFIX + JSON.stringify(payload);
+        }
+
+        async function syncIndexToTelegram() {
+            if (!isTelegramActive() || !currentUser || !currentUser.isTelegram) return;
+            if (getFirebaseDbUrl()) {
+                await syncIndexToFirebase();
+                return;
+            }
+            const cfg = getTelegramConfig();
+            const text = encodeTelegramIndex();
+            if (text.length > 4090) {
+                console.warn('Telegram pinned index exceeded 4096 chars limit.');
+                return;
+            }
+            const msgIdKey = 'amarcloud_idx_msgid_' + cfg.chatId;
+            let idxMsgId = localStorage.getItem(msgIdKey);
+            try {
+                // If we already have a pinned index message, edit it
+                if (idxMsgId) {
+                    const editRes = await fetch(`https://api.telegram.org/bot${cfg.botToken}/editMessageText`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: cfg.chatId,
+                            message_id: Number(idxMsgId),
+                            text
+                        })
+                    });
+                    const editData = await editRes.json();
+                    if (editData.ok || (editData.description && editData.description.includes('message is not modified'))) {
+                        return;
+                    }
+                    // Otherwise fall through to create a new index message
+                }
+
+                // Check existing pinned message first
+                const chatRes = await fetch(`https://api.telegram.org/bot${cfg.botToken}/getChat?chat_id=${encodeURIComponent(cfg.chatId)}`);
+                const chatData = await chatRes.json();
+                const pinned = chatData?.result?.pinned_message;
+                if (pinned && typeof pinned.text === 'string' && pinned.text.startsWith(TG_INDEX_PREFIX)) {
+                    idxMsgId = String(pinned.message_id);
+                    localStorage.setItem(msgIdKey, idxMsgId);
+                    const editRes = await fetch(`https://api.telegram.org/bot${cfg.botToken}/editMessageText`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: cfg.chatId,
+                            message_id: Number(idxMsgId),
+                            text
+                        })
+                    });
+                    const editData = await editRes.json();
+                    if (editData.ok || (editData.description && editData.description.includes('message is not modified'))) {
+                        return;
+                    }
+                }
+
+                // Send a new index message and pin it silently
+                const sendRes = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: cfg.chatId,
+                        text,
+                        disable_notification: true
+                    })
+                });
+                const sendData = await sendRes.json();
+                if (sendData.ok && sendData.result?.message_id) {
+                    const newMsgId = sendData.result.message_id;
+                    localStorage.setItem(msgIdKey, String(newMsgId));
+                    await fetch(`https://api.telegram.org/bot${cfg.botToken}/pinChatMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: cfg.chatId,
+                            message_id: newMsgId,
+                            disable_notification: true
+                        })
+                    });
+                }
+            } catch (err) {
+                console.warn('Telegram index sync warning:', err);
+            }
+        }
+
+        async function loadIndexFromTelegram() {
+            if (!isTelegramActive() || !currentUser || !currentUser.isTelegram) return;
+            if (getFirebaseDbUrl()) {
+                const ok = await loadIndexFromFirebase();
+                if (ok) return;
+            }
+            const cfg = getTelegramConfig();
+            const catDecode = (k) => (k === 'p' ? 'photos' : k === 'v' ? 'videos' : 'documents');
+            try {
+                const chatRes = await fetch(`https://api.telegram.org/bot${cfg.botToken}/getChat?chat_id=${encodeURIComponent(cfg.chatId)}`);
+                const chatData = await chatRes.json();
+                const pinned = chatData?.result?.pinned_message;
+                if (!pinned || typeof pinned.text !== 'string' || !pinned.text.startsWith(TG_INDEX_PREFIX)) {
+                    return;
+                }
+                localStorage.setItem('amarcloud_idx_msgid_' + cfg.chatId, String(pinned.message_id));
+                const rawJson = pinned.text.slice(TG_INDEX_PREFIX.length);
+                const parsed = JSON.parse(rawJson);
+
+                if (Array.isArray(parsed.f)) {
+                    for (const fl of parsed.f) {
+                        if (!fl || !fl.i) continue;
+                        const exists = foldersList.find(x => x.id === fl.i);
+                        if (!exists) {
+                            const folderRec = {
+                                id: fl.i,
+                                userEmail: currentUser.email,
+                                name: fl.n || 'Folder',
+                                color: fl.c || 'amber',
+                                createdAt: fl.a || Date.now()
+                            };
+                            await idbPut('folders', folderRec);
+                            foldersList.push(folderRec);
+                        }
+                    }
+                }
+
+                if (Array.isArray(parsed.m)) {
+                    for (const mi of parsed.m) {
+                        if (!mi || !mi.i || !mi.g) continue;
+                        const existing = filesList.find(x => x.id === mi.i);
+                        if (!existing) {
+                            const fileRec = {
+                                id: mi.i,
+                                userEmail: currentUser.email,
+                                name: mi.n || 'File',
+                                size: mi.s || 0,
+                                type: mi.t || 'application/octet-stream',
+                                category: catDecode(mi.k),
+                                folderId: mi.f || null,
+                                isFavorite: !!mi.v,
+                                blob: null,
+                                tgFileId: mi.g,
+                                tgMessageId: mi.d || null,
+                                createdAt: mi.a || Date.now()
+                            };
+                            await idbPut('files', fileRec);
+                            filesList.push(fileRec);
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('Telegram index load warning:', err);
+            }
+        }
+
+        async function hydrateTelegramThumbnails() {
+            const imgs = document.querySelectorAll('img[data-tg-file-id]');
+            for (const img of imgs) {
+                const fid = img.getAttribute('data-tg-file-id');
+                if (!fid) continue;
+                if (TG_THUMB_CACHE[fid]) {
+                    img.src = TG_THUMB_CACHE[fid];
+                    img.removeAttribute('data-tg-file-id');
+                    continue;
+                }
+                try {
+                    const url = await getTelegramFileBlobUrl(fid);
+                    TG_THUMB_CACHE[fid] = url;
+                    img.src = url;
+                    img.removeAttribute('data-tg-file-id');
+                } catch {}
+            }
+        }
+
+        const folderColorMap = {
+            amber: 'bg-amber-400/25 text-amber-700',
+            cyan: 'bg-cyan-400/25 text-cyan-700',
+            indigo: 'bg-indigo-500/25 text-indigo-700',
+            pink: 'bg-pink-500/25 text-pink-700',
+            emerald: 'bg-emerald-400/25 text-emerald-700',
+            purple: 'bg-purple-500/25 text-purple-700'
+        };
+
+        /* ==================== UTILITIES ==================== */
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-message');
+            const icon = document.getElementById('toast-icon');
+            const wrap = document.getElementById('toast-icon-wrap');
+            msg.textContent = message;
+
+            if (type === 'error') {
+                wrap.className = 'w-7 h-7 rounded-full bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0';
+                icon.className = 'fa-solid fa-triangle-exclamation text-xs';
+            } else if (type === 'info') {
+                wrap.className = 'w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-700 flex items-center justify-center shrink-0';
+                icon.className = 'fa-solid fa-circle-info text-xs';
+            } else {
+                wrap.className = 'w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0';
+                icon.className = 'fa-solid fa-check text-xs';
+            }
+
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        function formatDate(ts) {
+            if (!ts) return t('justNow');
+            const locale = currentLang === 'en' ? 'en-US' : 'bn-BD';
+            return new Date(ts).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+        }
+
+        function togglePasswordVisibility() {
+            const pwd = document.getElementById('auth-password');
+            const eye = document.getElementById('pwd-eye');
+            pwd.type = pwd.type === 'password' ? 'text' : 'password';
+            eye.className = pwd.type === 'password' ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
+        }
+
+        function revokeObjectUrls() {
+            activeObjectUrls.forEach(u => URL.revokeObjectURL(u));
+            activeObjectUrls = [];
+        }
+
+        /* ==================== AUTHENTICATION ==================== */
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const tabLogin = document.getElementById('tab-login');
+            const tabSignup = document.getElementById('tab-signup');
+            const nameField = document.getElementById('name-field');
+            const btn = document.getElementById('auth-submit-btn');
+            document.getElementById('auth-error').classList.add('hidden');
+
+            if (mode === 'login') {
+                tabLogin.className = 'spring-btn py-2 text-sm font-semibold rounded-full bg-white/55 text-indigo-700 shadow-sm border border-white/70';
+                tabSignup.className = 'spring-btn py-2 text-sm font-semibold rounded-full text-slate-700';
+                nameField.classList.add('hidden');
+                btn.innerHTML = `<span>${t('btnLogin')}</span><i class="fa-solid fa-arrow-right"></i>`;
+            } else {
+                tabSignup.className = 'spring-btn py-2 text-sm font-semibold rounded-full bg-white/55 text-indigo-700 shadow-sm border border-white/70';
+                tabLogin.className = 'spring-btn py-2 text-sm font-semibold rounded-full text-slate-700';
+                nameField.classList.remove('hidden');
+                btn.innerHTML = `<span>${t('btnSignup')}</span><i class="fa-solid fa-user-plus"></i>`;
+            }
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const botToken = document.getElementById('auth-bot-token').value.trim();
+            const chatId = document.getElementById('auth-chat-id').value.trim();
+            const errEl = document.getElementById('auth-error');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const originalHtml = submitBtn.innerHTML;
+            errEl.classList.add('hidden');
+
+            if (!botToken || !chatId) {
+                errEl.textContent = t('tgTestFail');
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>${currentLang === 'en' ? 'Verifying...' : 'যাচাই করা হচ্ছে...'}</span>`;
+
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${botToken}/getChat?chat_id=${encodeURIComponent(chatId)}`);
+                const data = await res.json();
+
+                if (!res.ok || !data.ok) {
+                    throw new Error(data.description || t('tgTestFail'));
+                }
+
+                // Save optional Firebase URL if entered on login
+                const authFbInput = document.getElementById('auth-firebase-url');
+                if (authFbInput && authFbInput.value.trim()) {
+                    localStorage.setItem('amarcloud_firebase_url', authFbInput.value.trim().replace(/\/+$/, ''));
+                }
+
+                // Save active Telegram credentials
+                localStorage.setItem('amarcloud_tg_config', JSON.stringify({
+                    botToken,
+                    chatId,
+                    enabled: true
+                }));
+                updateTelegramStatusDot();
+
+                const chatTitle = data.result?.title || data.result?.first_name || data.result?.username || `Telegram (${chatId})`;
+                const user = {
+                    email: `tg:${chatId}`,
+                    name: chatTitle,
+                    isTelegram: true,
+                    chatId,
+                    createdAt: Date.now()
+                };
+                await idbPut('users', user);
+                enterApp(user);
+                showToast(t('toastWelcome', { name: chatTitle }));
+            } catch (err) {
+                errEl.textContent = err.message || t('tgTestFail');
+                errEl.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHtml;
+            }
+        }
+
+        async function handleGuestLogin() {
+            const guest = { email: 'guest@amarcloud.local', name: t('guestName'), isGuest: true };
+            await idbPut('users', guest);
+            enterApp(guest);
+            showToast(t('toastGuest'), 'info');
+        }
+
+        async function enterApp(user) {
+            currentUser = user;
+            localStorage.setItem('amarcloud_session', JSON.stringify(user));
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+
+            const displayName = user.isGuest ? t('guestName') : (user.name || t('defaultUser'));
+            document.getElementById('user-display-name').textContent = displayName;
+            document.getElementById('menu-user-name').textContent = displayName;
+            document.getElementById('menu-user-email').textContent = user.isGuest ? 'Guest Mode (Local)' : user.email;
+            document.getElementById('user-avatar').textContent = displayName.charAt(0).toUpperCase();
+
+            await loadUserData();
+            requestAnimationFrame(() => updateDockSlider());
+        }
+
+        function handleLogout() {
+            document.getElementById('profile-menu').classList.add('hidden');
+            localStorage.removeItem('amarcloud_session');
+            localStorage.removeItem('amarcloud_tg_config');
+            updateTelegramStatusDot();
+            currentUser = null;
+            foldersList = [];
+            filesList = [];
+            activeFolderId = null;
+            revokeObjectUrls();
+            document.getElementById('app-screen').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+            showToast(t('toastLogout'), 'info');
+        }
+
+        function toggleProfileMenu() {
+            document.getElementById('profile-menu').classList.toggle('hidden');
+        }
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#profile-menu') && !e.target.closest('button[onclick="toggleProfileMenu()"]')) {
+                document.getElementById('profile-menu').classList.add('hidden');
+            }
+            if (!e.target.closest('#filter-wrapper')) {
+                const fm = document.getElementById('filter-menu');
+                if (fm) fm.classList.add('hidden');
+            }
+        });
+
+        /* ==================== UNIFIED FILTER MENU (NAME A-Z & DATE/TIME) ==================== */
+        function toggleFilterMenu() {
+            const fm = document.getElementById('filter-menu');
+            fm.classList.toggle('hidden');
+            updateFilterButtonsUI();
+        }
+
+        function setFilterSort(sortKey) {
+            currentSortBy = sortKey;
+            updateFilterButtonsUI();
+            renderContent();
+        }
+
+        function onFilterChange() {
+            updateFilterButtonsUI();
+            renderContent();
+        }
+
+        function resetFilters() {
+            currentSortBy = 'newest';
+            const nIn = document.getElementById('filter-name-input');
+            const dIn = document.getElementById('filter-date-input');
+            const tIn = document.getElementById('filter-time-input');
+            if (nIn) nIn.value = '';
+            if (dIn) dIn.value = '';
+            if (tIn) tIn.value = '';
+            updateFilterButtonsUI();
+            renderContent();
+        }
+
+        function updateFilterButtonsUI() {
+            document.querySelectorAll('.filter-sort-btn').forEach(btn => {
+                if (btn.dataset.sortOpt === currentSortBy) {
+                    btn.classList.add('bg-gradient-to-r', 'from-cyan-500', 'to-indigo-500', 'text-white');
+                    btn.classList.remove('text-slate-800', 'liquid-glass-chip');
+                } else {
+                    btn.classList.remove('bg-gradient-to-r', 'from-cyan-500', 'to-indigo-500', 'text-white');
+                    btn.classList.add('text-slate-800', 'liquid-glass-chip');
+                }
+            });
+            const hasActive =
+                currentSortBy !== 'newest' ||
+                (document.getElementById('filter-name-input')?.value.trim() || '') !== '' ||
+                (document.getElementById('filter-date-input')?.value || '') !== '' ||
+                (document.getElementById('filter-time-input')?.value || '') !== '';
+            const dot = document.getElementById('filter-active-dot');
+            if (dot) dot.classList.toggle('hidden', !hasActive);
+        }
+
+        /* ==================== LOAD & RENDER DATA ==================== */
+        async function loadUserData() {
+            if (!currentUser) return;
+            foldersList = await idbGetAllByUser('folders', currentUser.email);
+            filesList = await idbGetAllByUser('files', currentUser.email);
+            if (currentUser.isTelegram && isTelegramActive()) {
+                await loadIndexFromTelegram();
+            }
+            updateStats();
+            renderFolders();
+            updateUploadFolderDropdown();
+            renderContent();
+        }
+
+        function updateStats() {
+            const photos = filesList.filter(f => f.category === 'photos').length;
+            const videos = filesList.filter(f => f.category === 'videos').length;
+            const docs = filesList.filter(f => f.category === 'documents').length;
+            const favs = filesList.filter(f => f.isFavorite).length;
+            const totalSize = filesList.reduce((acc, f) => acc + (f.size || 0), 0);
+            const sizeStr = formatBytes(totalSize);
+
+            document.getElementById('stat-photos-count').textContent = photos;
+            document.getElementById('stat-videos-count').textContent = videos;
+            document.getElementById('stat-docs-count').textContent = docs;
+            document.getElementById('stat-favorites-count').textContent = favs;
+            document.getElementById('stat-storage-size').textContent = sizeStr;
+            document.getElementById('header-storage-text').textContent = sizeStr;
+            document.getElementById('menu-storage-text').textContent = sizeStr;
+        }
+
+        /* ==================== FAVORITES TOGGLE ==================== */
+        async function toggleFavorite(fileId) {
+            const file = filesList.find(f => f.id === fileId);
+            if (!file) return;
+            file.isFavorite = !file.isFavorite;
+            await idbPut('files', file);
+            if (isTelegramActive()) syncIndexToTelegram();
+            updateStats();
+            renderContent();
+            const favBtn = document.getElementById('preview-fav-btn');
+            if (favBtn && !document.getElementById('preview-modal').classList.contains('hidden')) {
+                favBtn.innerHTML = file.isFavorite
+                    ? '<i class="fa-solid fa-heart text-rose-500 animate-check"></i>'
+                    : '<i class="fa-regular fa-heart"></i>';
+            }
+            showToast(file.isFavorite ? t('toastFavAdd') : t('toastFavRemove'), 'info');
+        }
+
+        /* ==================== DOCK SLIDER (CLICK + SLIDE / DRAG) ==================== */
+        function updateDockSlider() {
+            const slider = document.getElementById('dock-slider');
+            const activeBtn = document.querySelector(`.dock-tab[data-tab="${activeSection}"]`);
+            if (!slider) return;
+
+            if (!activeBtn) {
+                slider.style.opacity = '0';
+                document.querySelectorAll('.dock-tab').forEach(btn => {
+                    btn.classList.remove('text-white');
+                    btn.classList.add('text-slate-700');
+                });
+                return;
+            }
+
+            slider.style.opacity = '1';
+            slider.style.width = `${activeBtn.offsetWidth}px`;
+            slider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+
+            document.querySelectorAll('.dock-tab').forEach(btn => {
+                if (btn.dataset.tab === activeSection) {
+                    btn.classList.add('text-white');
+                    btn.classList.remove('text-slate-700');
+                } else {
+                    btn.classList.remove('text-white');
+                    btn.classList.add('text-slate-700');
+                }
+            });
+        }
+        window.addEventListener('resize', updateDockSlider);
+
+        (function initDockDrag() {
+            const order = ['photos', 'videos', 'documents'];
+            let dragging = false;
+            let moved = false;
+            let startX = 0;
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const track = document.getElementById('dock-tabs-track');
+                const slider = document.getElementById('dock-slider');
+                if (!track || !slider) return;
+
+                const pickTabAtX = (clientX) => {
+                    const rect = track.getBoundingClientRect();
+                    const relX = Math.max(0, Math.min(clientX - rect.left, rect.width - 1));
+                    const idx = Math.min(order.length - 1, Math.floor((relX / rect.width) * order.length));
+                    return { tab: order[idx], relX, rect };
+                };
+
+                track.addEventListener('pointerdown', (e) => {
+                    dragging = true;
+                    moved = false;
+                    startX = e.clientX;
+                    track.setPointerCapture?.(e.pointerId);
+                });
+
+                track.addEventListener('pointermove', (e) => {
+                    if (!dragging) return;
+                    if (Math.abs(e.clientX - startX) > 6) moved = true;
+                    if (!moved) return;
+
+                    const { tab, relX, rect } = pickTabAtX(e.clientX);
+                    const pillW = rect.width / order.length;
+                    const maxLeft = rect.width - pillW;
+                    const clampedLeft = Math.max(0, Math.min(relX - pillW / 2, maxLeft));
+
+                    slider.style.transition = 'none';
+                    slider.style.opacity = '1';
+                    slider.style.width = `${pillW}px`;
+                    slider.style.transform = `translateX(${clampedLeft}px)`;
+
+                    if (tab !== activeSection) {
+                        activeSection = tab;
+                        updateSectionTitle();
+                        renderContent();
+                        document.querySelectorAll('.dock-tab').forEach(btn => {
+                            if (btn.dataset.tab === tab) {
+                                btn.classList.add('text-white');
+                                btn.classList.remove('text-slate-700');
+                            } else {
+                                btn.classList.remove('text-white');
+                                btn.classList.add('text-slate-700');
+                            }
+                        });
+                    }
+                });
+
+                const endDrag = (e) => {
+                    if (!dragging) return;
+                    dragging = false;
+                    slider.style.transition = '';
+                    if (moved) {
+                        const { tab } = pickTabAtX(e.clientX);
+                        switchSection(tab);
+                    }
+                };
+
+                track.addEventListener('pointerup', endDrag);
+                track.addEventListener('pointercancel', endDrag);
+            });
+        })();
+
+        function updateSectionTitle() {
+            const titleEl = document.getElementById('section-title');
+            if (!titleEl) return;
+            if (activeSection === 'photos') titleEl.innerHTML = `<i class="fa-regular fa-images text-pink-500"></i><span>${t('secPhotos')}</span>`;
+            else if (activeSection === 'videos') titleEl.innerHTML = `<i class="fa-solid fa-film text-purple-500"></i><span>${t('secVideos')}</span>`;
+            else if (activeSection === 'favorites') titleEl.innerHTML = `<i class="fa-solid fa-heart text-rose-500"></i><span>${t('secFavorites')}</span>`;
+            else titleEl.innerHTML = `<i class="fa-regular fa-file-lines text-cyan-600"></i><span>${t('secDocs')}</span>`;
+        }
+
+        function switchSection(section) {
+            activeSection = section;
+            updateSectionTitle();
+            updateDockSlider();
+            renderContent();
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            const gBtn = document.getElementById('view-grid-btn');
+            const lBtn = document.getElementById('view-list-btn');
+            if (mode === 'grid') {
+                gBtn.className = 'spring-btn w-8 h-8 rounded-full flex items-center justify-center text-xs bg-gradient-to-tr from-cyan-500 to-indigo-500 text-white shadow-sm';
+                lBtn.className = 'spring-btn w-8 h-8 rounded-full flex items-center justify-center text-xs text-slate-700 hover:opacity-100';
+            } else {
+                lBtn.className = 'spring-btn w-8 h-8 rounded-full flex items-center justify-center text-xs bg-gradient-to-tr from-cyan-500 to-indigo-500 text-white shadow-sm';
+                gBtn.className = 'spring-btn w-8 h-8 rounded-full flex items-center justify-center text-xs text-slate-700 hover:opacity-100';
+            }
+            renderContent();
+        }
+
+        /* ==================== FOLDERS ==================== */
+        function selectFolder(folderId) {
+            activeFolderId = folderId;
+            const bc = document.getElementById('folder-breadcrumb');
+            if (folderId) {
+                const folder = foldersList.find(f => f.id === folderId);
+                document.getElementById('active-folder-name').textContent = folder ? folder.name : t('folderFallback');
+                bc.classList.remove('hidden');
+            } else {
+                bc.classList.add('hidden');
+            }
+            renderFolders();
+            renderContent();
+        }
+
+        function renderFolders() {
+            const section = document.getElementById('folders-section');
+            const container = document.getElementById('folders-container');
+            if (foldersList.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+            container.innerHTML = foldersList.map((f, i) => {
+                const active = activeFolderId === f.id;
+                const colorClass = folderColorMap[f.color] || folderColorMap.amber;
+                return `
+                    <div style="animation-delay: ${Math.min(i * 12, 100)}ms" onclick="selectFolder('${f.id}')" class="stagger-item media-card spring-btn liquid-glass rounded-2xl p-3 flex items-center justify-between gap-2 cursor-pointer ${active ? 'ring-2 ring-cyan-500' : ''}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl ${colorClass} backdrop-blur-md flex items-center justify-center shrink-0 border border-white/50">
+                                <i class="fa-solid fa-folder text-base"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escapeHtml(f.name)}</span>
+                        </div>
+                        <button onclick="event.stopPropagation(); confirmDeleteFolder('${f.id}', '${escapeHtml(f.name)}')" class="spring-btn w-7 h-7 rounded-full hover:bg-rose-500/20 text-slate-600 hover:text-rose-600 flex items-center justify-center shrink-0" title="${t('titleDelete')}">
+                            <i class="fa-regular fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openFolderModal() {
+            document.getElementById('folder-name-input').value = '';
+            document.getElementById('folder-modal').classList.remove('hidden');
+            document.getElementById('folder-name-input').focus();
+        }
+        function closeFolderModal() {
+            document.getElementById('folder-modal').classList.add('hidden');
+        }
+
+        document.querySelectorAll('#folder-color-picker button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedFolderColor = btn.dataset.color;
+                document.querySelectorAll('#folder-color-picker button').forEach(b => {
+                    b.classList.remove('ring-2', 'ring-offset-2');
+                });
+                btn.classList.add('ring-2', 'ring-offset-2');
+            });
+        });
+
+        async function handleCreateFolder(e) {
+            e.preventDefault();
+            const name = document.getElementById('folder-name-input').value.trim();
+            if (!name || !currentUser) return;
+            const folder = {
+                id: 'fld_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                userEmail: currentUser.email,
+                name,
+                color: selectedFolderColor,
+                createdAt: Date.now()
+            };
+            await idbPut('folders', folder);
+            foldersList.push(folder);
+            if (isTelegramActive()) syncIndexToTelegram();
+            renderFolders();
+            updateUploadFolderDropdown();
+            closeFolderModal();
+            showToast(t('toastFolderCreated', { name }));
+        }
+
+        /* ==================== RENDER FILES ==================== */
+        function getDocIcon(type) {
+            if (!type) return 'fa-file text-slate-500';
+            if (type.includes('pdf')) return 'fa-file-pdf text-rose-500';
+            if (type.includes('word') || type.includes('document')) return 'fa-file-word text-blue-600';
+            if (type.includes('excel') || type.includes('sheet')) return 'fa-file-excel text-emerald-600';
+            if (type.includes('text')) return 'fa-file-lines text-cyan-600';
+            return 'fa-file-zipper text-amber-500';
+        }
+
+        function renderContent() {
+            revokeObjectUrls();
+            const container = document.getElementById('files-container');
+            const emptyState = document.getElementById('empty-state');
+            const emptyTitle = document.getElementById('empty-title');
+            const emptyDesc = document.getElementById('empty-desc');
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const filterName = (document.getElementById('filter-name-input')?.value || '').trim().toLowerCase();
+            const filterDate = document.getElementById('filter-date-input')?.value || '';
+            const filterTime = document.getElementById('filter-time-input')?.value || '';
+
+            let filtered = activeSection === 'favorites'
+                ? filesList.filter(f => f.isFavorite)
+                : filesList.filter(f => f.category === activeSection);
+
+            if (activeFolderId) filtered = filtered.filter(f => f.folderId === activeFolderId);
+            if (query) filtered = filtered.filter(f => f.name.toLowerCase().includes(query));
+            if (filterName) filtered = filtered.filter(f => f.name.toLowerCase().includes(filterName));
+            if (filterDate) {
+                filtered = filtered.filter(f => {
+                    if (!f.createdAt) return false;
+                    const d = new Date(f.createdAt);
+                    const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                    return ymd === filterDate;
+                });
+            }
+            if (filterTime) {
+                filtered = filtered.filter(f => {
+                    if (!f.createdAt) return false;
+                    const d = new Date(f.createdAt);
+                    const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+                    return hm.startsWith(filterTime.slice(0, 5)) || hm === filterTime;
+                });
+            }
+
+            filtered.sort((a, b) => {
+                if (currentSortBy === 'name_asc') return a.name.localeCompare(b.name);
+                if (currentSortBy === 'name_desc') return b.name.localeCompare(a.name);
+                if (currentSortBy === 'size') return (b.size || 0) - (a.size || 0);
+                return currentSortBy === 'oldest' ? a.createdAt - b.createdAt : b.createdAt - a.createdAt;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                if (activeSection === 'favorites') {
+                    emptyTitle.textContent = t('emptyFavTitle');
+                    emptyDesc.innerHTML = t('emptyFavDesc');
+                } else {
+                    emptyTitle.textContent = t('emptyDefaultTitle');
+                    emptyDesc.innerHTML = t('emptyDefaultDesc');
+                }
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            if (viewMode === 'grid') {
+                container.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4';
+                container.innerHTML = filtered.map((file, i) => {
+                    let thumb = '';
+                    if (file.category === 'photos' && file.blob) {
+                        const url = URL.createObjectURL(file.blob);
+                        activeObjectUrls.push(url);
+                        thumb = `<img src="${url}" loading="lazy" class="w-full h-36 sm:h-40 object-cover">`;
+                    } else if (file.category === 'photos' && file.tgFileId) {
+                        const cached = TG_THUMB_CACHE[file.tgFileId];
+                        thumb = cached
+                            ? `<img src="${cached}" loading="lazy" class="w-full h-36 sm:h-40 object-cover">`
+                            : `<img data-tg-file-id="${file.tgFileId}" class="w-full h-36 sm:h-40 object-cover bg-white/25" alt="${escapeHtml(file.name)}">`;
+                    } else if (file.category === 'videos') {
+                        thumb = `
+                            <div class="w-full h-36 sm:h-40 bg-gradient-to-br from-purple-500/40 via-indigo-500/35 to-cyan-500/40 flex flex-col items-center justify-center text-white">
+                                <div class="w-12 h-12 rounded-full liquid-glass-chip flex items-center justify-center text-lg text-indigo-900">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
+                                <span class="text-[10px] mt-2 font-bold text-slate-900 liquid-glass-chip px-2 py-0.5 rounded-full">${formatBytes(file.size)}</span>
+                            </div>`;
+                    } else {
+                        thumb = `
+                            <div class="w-full h-36 sm:h-40 bg-white/15 flex items-center justify-center">
+                                <i class="fa-solid ${getDocIcon(file.type)} text-5xl drop-shadow-sm"></i>
+                            </div>`;
+                    }
+
+                    const favClass = file.isFavorite ? 'text-rose-500 bg-rose-500/20' : 'text-slate-600 hover:text-rose-500';
+                    const favIcon = file.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+
+                    return `
+                        <div style="animation-delay: ${Math.min(i * 14, 120)}ms" class="stagger-item media-card liquid-glass rounded-squircle flex flex-col relative">
+                            <button onclick="event.stopPropagation(); toggleFavorite('${file.id}')" class="spring-btn liquid-glass-chip w-7 h-7 rounded-full absolute top-2.5 right-2.5 z-10 flex items-center justify-center ${favClass}" title="${t('titleFav')}">
+                                <i class="${favIcon} text-[11px]"></i>
+                            </button>
+                            <div class="cursor-pointer overflow-hidden rounded-t-squircle" onclick="openPreview('${file.id}')">
+                                ${thumb}
+                            </div>
+                            <!-- Liquid Glass Filename & Caption Strip -->
+                            <div class="liquid-glass-caption p-3 rounded-b-squircle flex items-start justify-between gap-2">
+                                <div class="min-w-0 flex-1 cursor-pointer" onclick="openPreview('${file.id}')">
+                                    <p class="text-xs sm:text-sm font-bold text-slate-900 truncate" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</p>
+                                    <p class="text-[11px] text-slate-700 font-medium mt-0.5 flex items-center gap-1">${file.tgFileId ? `<i class="fa-brands fa-telegram text-sky-600" title="${t('tgSyncedBadge')}"></i>` : ''}<span class="truncate">${formatBytes(file.size)} • ${formatDate(file.createdAt)}</span></p>
+                                </div>
+                                <div class="flex items-center gap-0.5 shrink-0">
+                                    <button onclick="event.stopPropagation(); downloadFile('${file.id}')" class="spring-btn w-7 h-7 rounded-full hover:bg-indigo-500/20 text-slate-700 hover:text-indigo-700 flex items-center justify-center" title="${t('btnDownload')}">
+                                        <i class="fa-solid fa-download text-[11px]"></i>
+                                    </button>
+                                    <button onclick="event.stopPropagation(); openMoveModal('${file.id}')" class="spring-btn w-7 h-7 rounded-full hover:bg-cyan-500/20 text-slate-700 hover:text-cyan-700 flex items-center justify-center" title="${t('titleMove')}">
+                                        <i class="fa-solid fa-folder-tree text-[11px]"></i>
+                                    </button>
+                                    <button onclick="event.stopPropagation(); confirmDeleteFile('${file.id}', '${escapeHtml(file.name)}')" class="spring-btn w-7 h-7 rounded-full hover:bg-rose-500/20 text-slate-700 hover:text-rose-600 flex items-center justify-center" title="${t('titleDelete')}">
+                                        <i class="fa-regular fa-trash-can text-[11px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                container.className = 'flex flex-col gap-2.5';
+                container.innerHTML = filtered.map((file, i) => {
+                    let icon = '';
+                    if (file.category === 'photos' && file.blob) {
+                        const url = URL.createObjectURL(file.blob);
+                        activeObjectUrls.push(url);
+                        icon = `<img src="${url}" class="w-11 h-11 rounded-2xl object-cover shrink-0 border border-white/60">`;
+                    } else if (file.category === 'photos' && file.tgFileId) {
+                        const cached = TG_THUMB_CACHE[file.tgFileId];
+                        icon = cached
+                            ? `<img src="${cached}" class="w-11 h-11 rounded-2xl object-cover shrink-0 border border-white/60">`
+                            : `<img data-tg-file-id="${file.tgFileId}" class="w-11 h-11 rounded-2xl object-cover shrink-0 border border-white/60 bg-white/25" alt="">`;
+                    } else if (file.category === 'videos') {
+                        icon = `<div class="w-11 h-11 rounded-2xl liquid-glass-chip text-purple-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-film text-lg"></i></div>`;
+                    } else {
+                        icon = `<div class="w-11 h-11 rounded-2xl liquid-glass-chip flex items-center justify-center shrink-0"><i class="fa-solid ${getDocIcon(file.type)} text-xl"></i></div>`;
+                    }
+                    const favClass = file.isFavorite ? 'text-rose-500 bg-rose-500/20' : 'text-slate-600 hover:text-rose-500';
+                    const favIcon = file.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+
+                    return `
+                        <div style="animation-delay: ${Math.min(i * 10, 90)}ms" class="stagger-item media-card liquid-glass rounded-2xl p-3 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer" onclick="openPreview('${file.id}')">
+                                ${icon}
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(file.name)}</p>
+                                    <p class="text-xs text-slate-700 font-medium">${formatBytes(file.size)} • ${formatDate(file.createdAt)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="toggleFavorite('${file.id}')" class="spring-btn liquid-glass-chip w-8 h-8 rounded-full flex items-center justify-center ${favClass}" title="${t('titleFav')}">
+                                    <i class="${favIcon} text-xs"></i>
+                                </button>
+                                <button onclick="openMoveModal('${file.id}')" class="spring-btn liquid-glass-chip w-8 h-8 rounded-full hover:bg-cyan-500/20 text-slate-700 hover:text-cyan-700 flex items-center justify-center" title="${t('titleMove')}">
+                                    <i class="fa-solid fa-folder-tree text-xs"></i>
+                                </button>
+                                <button onclick="downloadFile('${file.id}')" class="spring-btn liquid-glass-chip w-8 h-8 rounded-full hover:bg-indigo-500/20 text-slate-700 hover:text-indigo-700 flex items-center justify-center" title="${t('btnDownload')}">
+                                    <i class="fa-solid fa-download text-xs"></i>
+                                </button>
+                                <button onclick="confirmDeleteFile('${file.id}', '${escapeHtml(file.name)}')" class="spring-btn liquid-glass-chip w-8 h-8 rounded-full hover:bg-rose-500/20 text-slate-700 hover:text-rose-600 flex items-center justify-center" title="${t('titleDelete')}">
+                                    <i class="fa-regular fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            if (isTelegramActive()) {
+                hydrateTelegramThumbnails();
+            }
+        }
+
+        /* ==================== UPLOAD (IndexedDB + Queue) ==================== */
+        function openUploadModal() {
+            updateUploadFolderDropdown();
+            document.getElementById('upload-folder-select').value = activeFolderId || '';
+            document.getElementById('upload-queue').innerHTML = '';
+            document.getElementById('upload-queue').classList.add('hidden');
+            document.getElementById('upload-modal').classList.remove('hidden');
+        }
+        function closeUploadModal() {
+            document.getElementById('upload-modal').classList.add('hidden');
+            document.getElementById('file-picker').value = '';
+        }
+
+        function updateUploadFolderDropdown() {
+            const sel = document.getElementById('upload-folder-select');
+            if (!sel) return;
+            sel.innerHTML = `<option value="" class="text-slate-900 bg-white">${t('rootStorage')}</option>` +
+                foldersList.map(f => `<option value="${f.id}" class="text-slate-900 bg-white">${escapeHtml(f.name)}</option>`).join('');
+        }
+
+        async function handleFilesUpload(fileListObj) {
+            if (!currentUser) return;
+            const files = Array.from(fileListObj);
+            if (!files.length) return;
+
+            const queueEl = document.getElementById('upload-queue');
+            queueEl.classList.remove('hidden');
+            const folderId = document.getElementById('upload-folder-select').value || activeFolderId || null;
+
+            for (const file of files) {
+                const rowId = 'q_' + Math.random().toString(36).slice(2, 9);
+                const row = document.createElement('div');
+                row.id = rowId;
+                row.className = 'liquid-glass rounded-2xl p-3 text-xs space-y-1.5';
+                row.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-slate-900 truncate">${escapeHtml(file.name)}</span>
+                        <span class="status-badge text-slate-700 shrink-0">${formatBytes(file.size)}</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-white/40 overflow-hidden">
+                        <div class="prog-bar h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 transition-all duration-150" style="width: 35%"></div>
+                    </div>
+                `;
+                queueEl.appendChild(row);
+
+                let category = 'documents';
+                if (file.type.startsWith('image/')) category = 'photos';
+                else if (file.type.startsWith('video/')) category = 'videos';
+
+                const record = {
+                    id: 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+                    userEmail: currentUser.email,
+                    name: file.name,
+                    size: file.size,
+                    type: file.type || 'application/octet-stream',
+                    category,
+                    folderId,
+                    isFavorite: false,
+                    blob: file,
+                    createdAt: Date.now()
+                };
+
+                try {
+                    if (isTelegramActive()) {
+                        row.querySelector('.prog-bar').style.width = '10%';
+                        const tgRes = await uploadToTelegram(file, (pct, part, total) => {
+                            row.querySelector('.prog-bar').style.width = `${pct}%`;
+                            if (total && total > 1) {
+                                row.querySelector('.status-badge').textContent = `${part}/${total}`;
+                            }
+                        });
+                        record.tgFileId = tgRes.file_id;
+                        record.tgMessageId = tgRes.message_id;
+                        if (tgRes.chunks && tgRes.chunks.length > 0) {
+                            record.tgChunks = tgRes.chunks;
+                            if (!getFirebaseDbUrl()) {
+                                showToast(
+                                    currentLang === 'en'
+                                        ? 'Tip: Add Firebase URL in Telegram settings to sync large files across devices.'
+                                        : 'টিপস: বড় ফাইল অন্য ডিভাইসে পেতে টেলিগ্রাম সেটিংসে Firebase URL দিন।',
+                                    'info'
+                                );
+                            }
+                        }
+                        // বড় ফাইল (>20 MB) টেলিগ্রামে সেভ হলে ফোনের IndexedDB-তে ডুপ্লিকেট blob রাখব না (ক্র্যাশ এড়াতে)
+                        if (file.size > 20 * 1024 * 1024) {
+                            record.blob = null;
+                        }
+                    }
+                    await idbPut('files', record);
+                    filesList.push(record);
+                    row.querySelector('.prog-bar').style.width = '100%';
+                    row.querySelector('.prog-bar').className = 'prog-bar h-full rounded-full bg-emerald-500 transition-all duration-150';
+                    row.querySelector('.status-badge').innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-sm animate-check"></i>';
+                } catch (err) {
+                    console.error(err);
+                    row.querySelector('.status-badge').textContent = t('toastUploadFailedShort');
+                    showToast(t('toastUploadFail', { name: file.name }), 'error');
+                }
+            }
+
+            if (isTelegramActive()) await syncIndexToTelegram();
+            updateStats();
+            renderContent();
+            showToast(t('toastUploadDone', { count: files.length }));
+            setTimeout(() => {
+                if (!document.getElementById('upload-modal').classList.contains('hidden')) {
+                    closeUploadModal();
+                }
+            }, 500);
+        }
+
+        /* ==================== GLOBAL DRAG & DROP OVERLAY ==================== */
+        let dragCounter = 0;
+        const dropOverlay = document.getElementById('global-drop-overlay');
+        window.addEventListener('dragenter', (e) => {
+            if (!currentUser) return;
+            e.preventDefault();
+            dragCounter++;
+            dropOverlay.classList.remove('hidden');
+        });
+        window.addEventListener('dragleave', (e) => {
+            if (!currentUser) return;
+            dragCounter--;
+            if (dragCounter <= 0) {
+                dragCounter = 0;
+                dropOverlay.classList.add('hidden');
+            }
+        });
+        window.addEventListener('dragover', (e) => {
+            if (!currentUser) return;
+            e.preventDefault();
+        });
+        window.addEventListener('drop', (e) => {
+            if (!currentUser) return;
+            e.preventDefault();
+            dragCounter = 0;
+            dropOverlay.classList.add('hidden');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                openUploadModal();
+                handleFilesUpload(e.dataTransfer.files);
+            }
+        });
+
+        /* ==================== MOVE FILE TO FOLDER ==================== */
+        function openMoveModal(fileId) {
+            const file = filesList.find(f => f.id === fileId);
+            if (!file) return;
+            movingFileId = fileId;
+            document.getElementById('move-file-name').textContent = `${t('moveFilePrefix')} ${file.name}`;
+            const list = document.getElementById('move-folder-list');
+            list.innerHTML = `
+                <button onclick="moveFileTo(null)" class="spring-btn w-full liquid-glass rounded-2xl p-3 text-left text-xs font-semibold text-slate-900 flex items-center gap-2.5 ${!file.folderId ? 'ring-2 ring-cyan-500' : ''}">
+                    <i class="fa-solid fa-house text-cyan-600"></i> ${t('rootStorage')}
+                </button>
+            ` + foldersList.map(f => `
+                <button onclick="moveFileTo('${f.id}')" class="spring-btn w-full liquid-glass rounded-2xl p-3 text-left text-xs font-semibold text-slate-900 flex items-center gap-2.5 ${file.folderId === f.id ? 'ring-2 ring-cyan-500' : ''}">
+                    <i class="fa-solid fa-folder text-amber-500"></i> ${escapeHtml(f.name)}
+                </button>
+            `).join('');
+            document.getElementById('move-modal').classList.remove('hidden');
+        }
+        function closeMoveModal() {
+            document.getElementById('move-modal').classList.add('hidden');
+            movingFileId = null;
+        }
+        async function moveFileTo(folderId) {
+            const file = filesList.find(f => f.id === movingFileId);
+            if (!file) return;
+            file.folderId = folderId;
+            await idbPut('files', file);
+            if (isTelegramActive()) syncIndexToTelegram();
+            closeMoveModal();
+            renderContent();
+            showToast(t('toastMoved'));
+        }
+
+        /* ==================== PREVIEW & DOWNLOAD ==================== */
+        let previewUrl = null;
+        async function openPreview(fileId) {
+            const file = filesList.find(f => f.id === fileId);
+            if (!file || (!file.blob && !file.tgFileId)) return;
+
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            if (file.blob) {
+                previewUrl = URL.createObjectURL(file.blob);
+            } else if (Array.isArray(file.tgChunks) && file.tgChunks.length > 1) {
+                try {
+                    const joinedBlob = await assembleTelegramChunksBlob(file);
+                    previewUrl = URL.createObjectURL(joinedBlob);
+                } catch {
+                    showToast(t('tgTestFail'), 'error');
+                    return;
+                }
+            } else {
+                try {
+                    previewUrl = await getTelegramFileBlobUrl(file.tgFileId);
+                } catch {
+                    showToast(t('tgTestFail'), 'error');
+                    return;
+                }
+            }
+
+            document.getElementById('preview-title').textContent = file.name;
+            document.getElementById('preview-meta').textContent = `${formatBytes(file.size)} • ${formatDate(file.createdAt)}`;
+            document.getElementById('preview-download-btn').onclick = () => downloadFile(file.id);
+
+            const favBtn = document.getElementById('preview-fav-btn');
+            favBtn.onclick = () => toggleFavorite(file.id);
+            favBtn.innerHTML = file.isFavorite
+                ? '<i class="fa-solid fa-heart text-rose-500"></i>'
+                : '<i class="fa-regular fa-heart"></i>';
+
+            const body = document.getElementById('preview-body');
+            if (file.category === 'photos') {
+                body.innerHTML = `<img src="${previewUrl}" class="max-h-[76vh] max-w-full object-contain rounded-2xl shadow-xl">`;
+            } else if (file.category === 'videos') {
+                body.innerHTML = `<video src="${previewUrl}" controls autoplay class="max-h-[76vh] max-w-full rounded-2xl shadow-xl"></video>`;
+            } else {
+                body.innerHTML = `
+                    <div class="text-center p-10 text-slate-900">
+                        <i class="fa-solid ${getDocIcon(file.type)} text-6xl mb-4"></i>
+                        <p class="text-base font-bold mb-1">${escapeHtml(file.name)}</p>
+                        <p class="text-xs text-slate-700 mb-6">${formatBytes(file.size)} • ${t('docPreviewLabel')}</p>
+                        <button onclick="downloadFile('${file.id}')" class="spring-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white text-xs font-bold shadow-lg">
+                            <i class="fa-solid fa-download mr-1.5"></i> ${t('btnDownloadFull')}
+                        </button>
+                    </div>
+                `;
+            }
+            document.getElementById('preview-modal').classList.remove('hidden');
+        }
+        function closePreviewModal() {
+            document.getElementById('preview-body').innerHTML = '';
+            document.getElementById('preview-modal').classList.add('hidden');
+            if (previewUrl && previewUrl.startsWith('blob:')) {
+                URL.revokeObjectURL(previewUrl);
+            }
+            previewUrl = null;
+        }
+
+        async function downloadFile(fileId) {
+            const file = filesList.find(f => f.id === fileId);
+            if (!file || (!file.blob && !file.tgFileId)) return;
+
+            if (file.blob) {
+                const blobUrl = URL.createObjectURL(file.blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = file.name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                showToast(t('toastDownload'));
+                return;
+            }
+
+            if (Array.isArray(file.tgChunks) && file.tgChunks.length > 1) {
+                try {
+                    const joinedBlob = await assembleTelegramChunksBlob(file);
+                    const blobUrl = URL.createObjectURL(joinedBlob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = file.name;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+                    showToast(t('toastDownload'));
+                } catch {
+                    showToast(t('tgTestFail'), 'error');
+                }
+                return;
+            }
+
+            try {
+                const remoteUrl = await getTelegramFileBlobUrl(file.tgFileId);
+                try {
+                    const res = await fetch(remoteUrl);
+                    if (!res.ok) throw new Error('Fetch failed');
+                    const blob = await res.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = file.name;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                } catch {
+                    // Fallback if browser blocks cross-origin blob fetch
+                    window.open(remoteUrl, '_blank', 'noopener,noreferrer');
+                }
+                showToast(t('toastDownload'));
+            } catch {
+                showToast(t('tgTestFail'), 'error');
+            }
+        }
+
+        /* ==================== DELETE CONFIRMATION ==================== */
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            pendingDeleteAction = null;
+        }
+        document.getElementById('confirm-yes-btn').addEventListener('click', async () => {
+            if (pendingDeleteAction) await pendingDeleteAction();
+            closeConfirmModal();
+        });
+
+        function confirmDeleteFile(fileId, fileName) {
+            document.getElementById('confirm-title').textContent = t('confirmDelFileTitle', { name: fileName });
+            document.getElementById('confirm-desc').textContent = t('confirmDelFileDesc');
+            pendingDeleteAction = async () => {
+                const target = filesList.find(f => f.id === fileId);
+                if (target) {
+                    if (Array.isArray(target.tgChunks) && target.tgChunks.length > 0) {
+                        for (const ch of target.tgChunks) {
+                            if (ch.message_id) await deleteFromTelegram(ch.message_id);
+                        }
+                    } else if (target.tgMessageId) {
+                        await deleteFromTelegram(target.tgMessageId);
+                    }
+                }
+                await idbDelete('files', fileId);
+                filesList = filesList.filter(f => f.id !== fileId);
+                if (isTelegramActive()) await syncIndexToTelegram();
+                updateStats();
+                renderContent();
+                showToast(t('toastFileDeleted'), 'info');
+            };
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function confirmDeleteFolder(folderId, folderName) {
+            document.getElementById('confirm-title').textContent = t('confirmDelFolderTitle', { name: folderName });
+            document.getElementById('confirm-desc').textContent = t('confirmDelFolderDesc');
+            pendingDeleteAction = async () => {
+                await idbDelete('folders', folderId);
+                foldersList = foldersList.filter(f => f.id !== folderId);
+                if (isTelegramActive()) await syncIndexToTelegram();
+                if (activeFolderId === folderId) selectFolder(null);
+                renderFolders();
+                updateUploadFolderDropdown();
+                showToast(t('toastFolderDeleted'), 'info');
+            };
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        /* ==================== INIT ==================== */
+        window.addEventListener('DOMContentLoaded', async () => {
+            applyLanguage();
+            await openDatabase();
+            const authFb = document.getElementById('auth-firebase-url');
+            if (authFb && getFirebaseDbUrl()) authFb.value = getFirebaseDbUrl();
+            const saved = localStorage.getItem('amarcloud_session');
+            if (saved) {
+                try {
+                    const user = JSON.parse(saved);
+                    enterApp(user);
+                } catch (e) {
+                    localStorage.removeItem('amarcloud_session');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
